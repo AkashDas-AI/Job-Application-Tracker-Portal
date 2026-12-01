@@ -1,20 +1,38 @@
 # 05 — Project Folder Structure
 
-> **Implementation Status:** `Phase 1 — Setup Completed`
-> Root configuration files, `PROJECT_DOCUMENTATION/`, and base `client/` & `server/` directories are initialized. Application source files inside `client/src/` and `server/src/` will be added in Phases 2 and 3.
+> **Implementation Status:** `Phase 2 — Frontend Created`
+> `client/` has been initialized with Vite, React, Tailwind CSS, routing, layout, reusable UI components, and feature pages (`client/node_modules/` and `client/dist/` are excluded from Git). `server/src/` remains ready for Phase 3.
 
 ---
 
-## 1. Current Workspace Tree (Actual — Phase 1)
+## 1. Current Workspace Tree (Actual — Phase 2)
 
 ```text
 Job Application Tracker Portal/
 ├── .git/                           # Existing Git repository (branch: main)
 ├── client/
-│   ├── public/                     # Static public assets (empty, ready for Phase 2)
-│   ├── src/                        # React source root (empty, ready for Phase 2)
+│   ├── public/                     # Static public assets
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── common/EmptyState.jsx
+│   │   │   ├── layout/AppLayout.jsx
+│   │   │   └── ui/{Button,Card,Input,StatusBadge}.jsx
+│   │   ├── constants/applications.js
+│   │   ├── features/
+│   │   │   ├── applications/pages/{ApplicationsPage,ApplicationFormPage}.jsx
+│   │   │   ├── auth/pages/{LoginPage,RegisterPage}.jsx
+│   │   │   └── dashboard/pages/DashboardPage.jsx
+│   │   ├── pages/NotFoundPage.jsx
+│   │   ├── routes/AppRoutes.jsx
+│   │   ├── services/apiClient.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── .env.example                # Safe frontend env template
-│   └── package.json                # Frontend manifest (Phase 1 baseline)
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json           # Generated lockfile for npm ci
+│   └── vite.config.js
 ├── server/
 │   ├── src/                        # Express source root (empty, ready for Phase 3)
 │   ├── tests/                      # Backend test directory (empty, ready for Phase 9)

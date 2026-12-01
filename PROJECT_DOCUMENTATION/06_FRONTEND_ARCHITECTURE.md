@@ -1,85 +1,54 @@
 # 06 — Frontend Architecture
 
-> **Implementation Status:** `Phase 0 — Planned Architecture`
-> No React application files have been created yet. This document defines the planned frontend design for Phases 6–8.
+> **Implementation Status:** `Phase 2 — Core Frontend Implemented (Mock Data Mode)`
+> - **Implemented:** Vite + React 19 + Tailwind CSS v4, `AppRoutes`, `AppLayout` (responsive sidebar/header), reusable UI components (`Button`, `Input`, `Card`, `StatusBadge`, `EmptyState`), `DashboardPage` (KPIs + Recharts BarChart), `ApplicationsPage` (search + status filter + demo delete), `ApplicationFormPage` (10-field create/edit form), `LoginPage`, `RegisterPage`, `NotFoundPage`, and `apiClient` (Axios with `withCredentials: true`).
+> - **Planned (Phases 5–8):** `AuthContext`, `ProtectedRoute` guards, live backend API integration, and pagination.
 
 ---
 
-## 1. Planned React Application Structure
+## 1. Implemented Routing (`client/src/routes/AppRoutes.jsx`)
 
-The frontend will be built as a React Single Page Application (SPA) inside `client/`, communicating with the Express backend via a centralized Axios client.
-
----
-
-## 2. Planned Pages & Routing
-
-| Route | Page Component | Access | Purpose |
+| Route | Component | Layout | Status |
 | :--- | :--- | :--- | :--- |
-| `/` | `LandingPage` (or redirect) | Public | Overview / redirect to Dashboard or Login |
-| `/login` | `LoginPage` | Public (Guest) | User sign-in form |
-| `/register` | `RegisterPage` | Public (Guest) | New account registration form |
-| `/dashboard` | `DashboardPage` | Protected | Summary statistics, status breakdown, recent applications |
-| `/applications` | `ApplicationsPage` | Protected | Full searchable, filterable, sortable list of applications |
-| `/applications/new` | `ApplicationFormPage` | Protected | Create a new job application |
-| `/applications/:id/edit` | `ApplicationFormPage` | Protected | Edit an existing job application |
-| `*` | `NotFoundPage` | Public | 404 fallback view |
+| `/` | Redirect → `/dashboard` | — | Implemented |
+| `/login` | `LoginPage` | Standalone | Implemented (UI Preview) |
+| `/register` | `RegisterPage` | Standalone | Implemented (UI Preview) |
+| `/dashboard` | `DashboardPage` | `AppLayout` | Implemented (Demo Data) |
+| `/applications` | `ApplicationsPage` | `AppLayout` | Implemented (Demo Data) |
+| `/applications/new` | `ApplicationFormPage` | `AppLayout` | Implemented (UI Preview) |
+| `/applications/:id/edit` | `ApplicationFormPage` | `AppLayout` | Implemented (UI Preview) |
+| `*` | `NotFoundPage` | Standalone | Implemented |
 
 ---
 
-## 3. Planned Component Hierarchy
+## 2. Implemented Component Hierarchy
 
 ```mermaid
 flowchart TD
-    App["App.jsx"]
-    AuthProv["AuthProvider (Context)"]
-    Router["BrowserRouter"]
-    Navbar["Navbar / Sidebar"]
-    PublicRoutes["Public Routes\n(LoginPage, RegisterPage)"]
-    Protected["ProtectedRoute Guard"]
-    Dash["DashboardPage"]
-    Apps["ApplicationsPage"]
-    Form["ApplicationFormPage"]
-
-    App --> AuthProv --> Router
-    Router --> Navbar
-    Router --> PublicRoutes
-    Router --> Protected
-    Protected --> Dash
-    Protected --> Apps
-    Protected --> Form
+    Main["main.jsx"] --> App["App.jsx (BrowserRouter + ToastContainer)"]
+    App --> Routes["AppRoutes.jsx"]
+    Routes --> Login["LoginPage"]
+    Routes --> Register["RegisterPage"]
+    Routes --> Layout["AppLayout (Sidebar + Topbar + Outlet)"]
+    Layout --> Dash["DashboardPage (KPIs + Recharts BarChart)"]
+    Layout --> Apps["ApplicationsPage (Search + Filter + Cards)"]
+    Layout --> Form["ApplicationFormPage (10-Field Form)"]
+    Routes --> NotFound["NotFoundPage"]
 ```
 
 ---
 
-## 4. State Management & Context Providers (Planned)
+## 3. UI Design System & Reusable Components
 
-- **`AuthContext`:** Stores `user`, `token`, `isAuthenticated`, `loading`, and exposes `login()`, `register()`, `logout()`.
-- **Local Component State (`useState` / `useReducer`):** Manages form inputs, filter/search query parameters, loading spinners, and inline error banners.
-- **Custom Hooks (Planned):**
-  - `useAuth()` — Consumes `AuthContext` cleanly.
-  - `useApplications()` — Encapsulates fetching, creating, updating, and deleting applications.
-
----
-
-## 5. API Integration Layer (Planned)
-
-- A single Axios instance (`client/src/api/axiosInstance.js`) configured with `baseURL` from environment variables (`VITE_API_URL` or `REACT_APP_API_URL`).
-- **Request Interceptor:** Automatically attaches `Authorization: Bearer <token>` if a token is present.
-- **Response Interceptor:** Catches `401 Unauthorized` responses to clear invalid auth state and redirect to `/login`.
+- **`Button.jsx`:** Supports `primary`, `secondary`, `danger`, `ghost` variants and `sm`, `md`, `lg` sizes.
+- **`Input.jsx`:** Polymorphic (`input`, `select`, `textarea`) with label and inline validation error message.
+- **`Card.jsx`:** Consistent rounded border surface container.
+- **`StatusBadge.jsx`:** Color-coded pills for all 6 agreed statuses (`Applied`, `Under Review`, `Shortlisted`, `Interview`, `Offer`, `Rejected`).
+- **`EmptyState.jsx`:** Centered empty-state fallback with icon and reset/action slot.
 
 ---
 
-## 6. Form Handling & UI Design System (Planned)
+## 4. API Client & State Management
 
-- **Form Handling:** Controlled inputs with client-side validation (required fields, valid email/URL format, password length) and server-side error mapping.
-- **UI Feedback:** Loading indicators during async requests, empty-state prompts when no applications match filters, and confirmation dialogs before destructive delete actions.
-- **Status Badges:** Consistent color-coded badges for `Applied`, `Interviewing`, `Offer`, `Rejected`, and `Withdrawn`.
-
----
-
-## 7. Frontend Data Flow (Planned)
-
-1. User interacts with a form or filter control.
-2. Page/hook dispatches an API call through `client/src/api/`.
-3. Axios interceptor attaches the JWT and sends the request to Express.
-4. On success, React state updates and re-renders the UI; on failure, an accessible error message is displayed.
+- **`services/apiClient.js`:** Axios instance pointing to `VITE_API_URL` (`http://localhost:5000/api`) with `withCredentials: true` for future HTTP-only cookie auth.
+- **Current State:** Local React `useState` / `useMemo` with synthetic `MOCK_APPLICATIONS` in `constants/applications.js`. Global `AuthContext` and `ProtectedRoute` will be wired in **Phase 5**.

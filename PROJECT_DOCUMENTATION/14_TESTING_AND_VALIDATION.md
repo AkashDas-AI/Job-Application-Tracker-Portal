@@ -5,12 +5,15 @@
 
 ---
 
-## 1. Current Verification Summary (Phase 0)
+## 1. Current Verification Summary (Phase 0 – Phase 2)
 
 | Check | Scope | Result | Verified At |
 | :--- | :--- | :--- | :--- |
 | Workspace Inspection | Checked root directory before initialization | Empty workspace confirmed | 2026-12-02 |
-| Documentation Structure Check | Verified `PROJECT_DOCUMENTATION/` files and `assets/` subfolders exist | **Passed** *(see Execution Log)* | 2026-12-02 |
+| Documentation Structure Check | Verified `PROJECT_DOCUMENTATION/` files and `assets/` subfolders exist | **Passed** | 2026-12-02 |
+| Frontend Dependency Install | `npm install` in `client/` | **Passed** (0 vulnerabilities; `package-lock.json` generated) | 2026-12-02 |
+| Frontend Production Build | `npm run build` (`vite build`) in `client/` | **Passed** (2822 modules transformed, 0 errors, 826ms) | 2026-12-02 |
+| Vite Dev Server Probe | Started `vite --port 5173 --host 127.0.0.1` and requested `/` | **Passed** (`HTTP 200`, title verified) | 2026-12-02 |
 
 ---
 

@@ -1,8 +1,9 @@
 # 03 — Tech Stack and Dependencies
 
-> **Implementation Status:** `Phase 1 — Foundation Verified; Application Dependencies Planned`
+> **Implementation Status:** `Phase 2 — Frontend Dependencies Installed; Backend Planned`
 > - **Verified System Tools:** `Node.js v22.23.2`, `npm 12.0.2`, `Git 2.51.0.windows.2`
-> - **Installed npm Packages:** `0` (`client/` and `server/` contain baseline `package.json` manifests only; packages will be installed locally in Phase 2 and Phase 3).
+> - **Installed Frontend Packages (`client/package.json`):** Installed locally in `client/node_modules/` with `client/package-lock.json`.
+> - **Installed Backend Packages (`server/package.json`):** `0` (Planned for Phases 3–5).
 
 ---
 
@@ -18,18 +19,19 @@
 
 ---
 
-## 2. Planned Frontend Technologies & Packages (`client/`)
+## 2. Frontend Technologies & Packages (`client/`) — Installed
 
-| Package / Tool | Purpose | Installed Version |
+| Package / Tool | Purpose | Installed Version (`client/package.json`) |
 | :--- | :--- | :--- |
-| `react`, `react-dom` | Core UI rendering library | *Not yet installed (Phase 2)* |
-| `vite` | Fast frontend dev server and production bundler | *Not yet installed (Phase 2)* |
-| `tailwindcss` | Utility-first CSS framework for responsive UI | *Not yet installed (Phase 2)* |
-| `react-router-dom` | Client-side routing and protected route navigation | *Not yet installed (Phase 2)* |
-| `axios` | HTTP client with interceptors and cookie/credential support | *Not yet installed (Phase 2)* |
-| `lucide-react` | Clean, consistent SVG icon library | *Not yet installed (Phase 2)* |
-| `recharts` | Composable React charts for dashboard analytics | *Not yet installed (Phase 2/7)* |
-| `react-toastify` | Toast notifications for user feedback and errors | *Not yet installed (Phase 2/8)* |
+| `react`, `react-dom` | Core UI rendering library | `^19.3.1` |
+| `vite` | Fast frontend dev server and production bundler | `^8.4.0` (devDependency) |
+| `@vitejs/plugin-react` | Official React plugin for Vite | `^6.3.0` (devDependency) |
+| `tailwindcss`, `@tailwindcss/vite` | Utility-first CSS framework (v4) for responsive UI | `^4.3.5` (devDependency) |
+| `react-router-dom` | Client-side routing and navigation | `^7.18.7` |
+| `axios` | HTTP client configured with `withCredentials: true` | `^1.21.1` |
+| `lucide-react` | Clean, consistent SVG icon library | `^1.85.0` |
+| `recharts` | Composable React charts for dashboard analytics | `^3.11.3` |
+| `react-toastify` | Toast notifications for user feedback and errors | `^11.2.0` |
 
 ---
 

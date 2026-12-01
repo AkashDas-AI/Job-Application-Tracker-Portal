@@ -19,16 +19,18 @@
 
 ---
 
-## 2. Planned Frontend Modules (`client/`)
+## 2. Frontend Modules (`client/src/`) — Phase 2 Implemented
 
-| Module / Component | What It Does | Inputs / Props | Communicates With |
+| Module / Component | Status | What It Does | Inputs / Props |
 | :--- | :--- | :--- | :--- |
-| **Axios Client (`api/axiosInstance.js`)** | Central HTTP client with JWT & 401 interceptors | `VITE_API_URL`, stored token | Express API |
-| **Auth Context (`context/AuthContext.jsx`)** | Global auth state (`user`, `token`, `login`, `logout`) | Children | `axiosInstance`, `ProtectedRoute`, `Navbar` |
-| **ProtectedRoute (`routes/ProtectedRoute.jsx`)** | Blocks unauthenticated access to private pages | `children` / `<Outlet />` | `AuthContext`, React Router |
-| **Navbar (`components/Navbar.jsx`)** | Navigation links and logout action | `AuthContext` | Router, `AuthContext` |
-| **StatusBadge (`components/StatusBadge.jsx`)** | Color-coded badge for application status | `status` string | `ApplicationCard`, `DashboardPage` |
-| **FilterBar (`components/FilterBar.jsx`)** | Search input, status filter, jobType filter, sort select | Filter state + callbacks | `ApplicationsPage` |
-| **ApplicationCard (`components/ApplicationCard.jsx`)** | Displays summary of one application with edit/delete actions | `application`, `onDelete` | `ApplicationsPage` |
-| **DashboardPage (`pages/DashboardPage.jsx`)** | Displays stats cards and recent applications | API `/stats` response | `applicationApi` |
-| **ApplicationFormPage (`pages/ApplicationFormPage.jsx`)** | Shared Create/Edit form for job applications | Optional `:id` route param | `applicationApi` |
+| `services/apiClient.js` | **Implemented** | Axios client with `VITE_API_URL` and `withCredentials: true` | `import.meta.env.VITE_API_URL` |
+| `constants/applications.js` | **Implemented** | Agreed 6 statuses, 5 job types, badge styles, and synthetic `MOCK_APPLICATIONS` | — |
+| `routes/AppRoutes.jsx` | **Implemented** | Maps `/dashboard`, `/applications`, `/applications/new`, `/applications/:id/edit`, `/login`, `/register`, `*` | — |
+| `components/layout/AppLayout.jsx` | **Implemented** | Responsive sidebar + sticky header + `<Outlet />` | Router `<Outlet />` |
+| `components/ui/{Button,Input,Card,StatusBadge}.jsx` | **Implemented** | Reusable form, surface, and status pill primitives | `variant`, `label`, `error`, `status`, etc. |
+| `components/common/EmptyState.jsx` | **Implemented** | Empty-state fallback with optional reset action | `title`, `description`, `action` |
+| `features/dashboard/pages/DashboardPage.jsx` | **Implemented** | 4 KPI cards, Recharts BarChart, recent applications list | `MOCK_APPLICATIONS` |
+| `features/applications/pages/ApplicationsPage.jsx` | **Implemented** | Search, status filter, responsive card grid, demo delete | `MOCK_APPLICATIONS` |
+| `features/applications/pages/ApplicationFormPage.jsx` | **Implemented** | 10-field Add/Edit form with client-side validation | Optional `:id` route param |
+| `features/auth/pages/{LoginPage,RegisterPage}.jsx` | **Implemented** | Login and registration UI forms with validation & Toastify feedback | User form state |
+| `AuthContext` & `ProtectedRoute` | *Planned (Phase 5)* | Global auth state and route guards | — |

@@ -38,5 +38,15 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Aligned `03_TECH_STACK_AND_DEPENDENCIES.md` with the complete MERN, security, and deployment stack (clearly marked as planned).
 - Aligned `10_AUTHENTICATION_AND_SECURITY.md` with HTTP-only cookies, CSRF protection, Helmet, CORS, rate limiting, and `express-validator` (clearly marked as planned).
 
+## [Phase 2 / v0.2.0] — 2026-12-02
+
+### Added
+- Installed React 19, Vite 8, Tailwind CSS v4, React Router DOM, Axios, Lucide React, Recharts, and React Toastify locally in `client/` with `client/package-lock.json`.
+- Built responsive `AppLayout`, reusable UI components (`Button`, `Input`, `Card`, `StatusBadge`, `EmptyState`), `DashboardPage` (KPIs + Recharts bar chart), `ApplicationsPage` (search/filter/demo delete), `ApplicationFormPage` (10-field form), `LoginPage`, `RegisterPage`, and `NotFoundPage`.
+- Added synthetic demo dataset (`MOCK_APPLICATIONS`) and `apiClient` Axios instance.
+
+### Modified
+- Updated `01_PROJECT_OVERVIEW.md`, `03_TECH_STACK_AND_DEPENDENCIES.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `06_FRONTEND_ARCHITECTURE.md`, `12_MODULES_AND_COMPONENTS.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `INDEX.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

@@ -46,6 +46,12 @@ VITE_API_URL=http://localhost:5000/api
 
 ---
 
-## 4. Planned Installation Commands (Phase 1+)
+## 4. Frontend Startup & Build Commands (`client/` — Phase 2 Verified)
 
-*(To be populated with exact verified commands once `server/` and `client/` are initialized.)*
+```powershell
+cd client
+npm run dev     # Starts Vite dev server on http://localhost:5173
+npm run build   # Builds production bundle into client/dist/
+```
+
+*(Backend commands in `server/` will be added in Phase 3.)*
