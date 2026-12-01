@@ -13,7 +13,11 @@ export default function LoginPage() {
 
   const validate = () => {
     const next = {};
-    if (!form.email.trim()) next.email = 'Email is required.';
+    if (!form.email.trim()) {
+      next.email = 'Email is required.';
+    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+      next.email = 'Enter a valid email address.';
+    }
     if (!form.password) next.password = 'Password is required.';
     setErrors(next);
     return Object.keys(next).length === 0;

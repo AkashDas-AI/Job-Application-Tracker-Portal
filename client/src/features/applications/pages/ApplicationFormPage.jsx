@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 import Card from '../../../components/ui/Card';
 import Input from '../../../components/ui/Input';
 import Button from '../../../components/ui/Button';
+import EmptyState from '../../../components/common/EmptyState';
 import {
   APPLICATION_STATUSES,
   JOB_TYPES,
@@ -36,9 +37,41 @@ export default function ApplicationFormPage() {
     const next = {};
     if (!form.company.trim()) next.company = 'Company name is required.';
     if (!form.position.trim()) next.position = 'Job title is required.';
+
+    if (form.jobUrl.trim()) {
+      try {
+        const parsed = new URL(form.jobUrl.trim());
+        if (!['http:', 'https:'].includes(parsed.protocol)) {
+          next.jobUrl = 'Job link must start with http:// or https://.';
+        }
+      } catch {
+        next.jobUrl = 'Enter a valid URL (e.g., https://careers.example.com/job).';
+      }
+    }
+
+    if (form.appliedDate && form.applicationDeadline && form.applicationDeadline < form.appliedDate) {
+      next.applicationDeadline = 'Deadline cannot be earlier than the applied date.';
+    }
+
     setErrors(next);
     return Object.keys(next).length === 0;
   };
+
+  if (id && !existing) {
+    return (
+      <div className="mx-auto max-w-3xl space-y-6">
+        <EmptyState
+          title="Application not found"
+          description="The requested demonstration application does not exist."
+          action={
+            <Link to="/applications">
+              <Button>Back to Applications</Button>
+            </Link>
+          }
+        />
+      </div>
+    );
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -140,6 +173,7 @@ export default function ApplicationFormPage() {
               type="date"
               value={form.applicationDeadline}
               onChange={(e) => setForm({ ...form, applicationDeadline: e.target.value })}
+              error={errors.applicationDeadline}
             />
           </div>
 
@@ -150,6 +184,7 @@ export default function ApplicationFormPage() {
             placeholder="https://careers.example.com/job/123"
             value={form.jobUrl}
             onChange={(e) => setForm({ ...form, jobUrl: e.target.value })}
+            error={errors.jobUrl}
           />
 
           <Input
