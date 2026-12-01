@@ -48,5 +48,12 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Modified
 - Updated `01_PROJECT_OVERVIEW.md`, `03_TECH_STACK_AND_DEPENDENCIES.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `06_FRONTEND_ARCHITECTURE.md`, `12_MODULES_AND_COMPONENTS.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `INDEX.md`.
 
+## [Phase 2 / v0.2.1] — 2026-12-02
+
+### Fixed
+- Added `jobUrl` protocol/URL validation, `applicationDeadline >= appliedDate` validation, and invalid-ID `EmptyState` handling in `ApplicationFormPage.jsx`.
+- Added email format validation in `LoginPage.jsx`.
+- Recorded `npm audit` (`0 vulnerabilities`), updated `vite build` timing, and logged unverified Chrome DevTools browser check in `14_TESTING_AND_VALIDATION.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).
