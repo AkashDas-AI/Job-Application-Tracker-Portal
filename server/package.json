@@ -1,0 +1,14 @@
+{
+  "name": "job-application-tracker-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Backend Node.js + Express REST API for Job Application Tracker Portal by Akash Das",
+  "author": "Akash Das",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {}
+}
