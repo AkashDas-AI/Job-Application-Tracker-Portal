@@ -224,3 +224,31 @@
 
 ### Remaining Tasks
 - Await explicit authorization to begin **Phase 3 — Backend Setup**.
+
+---
+
+## Session 08 — Phase 3: Backend Setup
+
+- **Date & Time:** `2026-12-02 02:10 IST`
+- **Development Phase:** Phase 3 — Backend Setup
+- **Objective:** Initialize Express 5 server foundation in `server/` with security middleware, credentialed CORS, rate limiting, centralized 404/error handling, `GET /api/health`, and automated `node:test` verification without implementing MongoDB, auth, or CRUD.
+
+### Dependencies Installed (`server/`)
+- `express@^5.3.0`, `dotenv@^18.0.10`, `cors@^2.8.6`, `helmet@^8.3.0`, `express-rate-limit@^8.7.5`, `express-validator@^7.3.2`
+- Dev: `nodemon@^3.1.14`
+- Generated `server/package-lock.json`.
+
+### Files Created
+- `server/package-lock.json`
+- `server/src/config/env.js`, `server/src/utils/AppError.js`
+- `server/src/middleware/{rateLimiter,errorMiddleware}.js`
+- `server/src/controllers/healthController.js`, `server/src/routes/{healthRoutes,index}.js`
+- `server/src/app.js`, `server/src/server.js`, `server/tests/app.test.js`
+
+### Tests Performed & Actual Results
+- `npm test` (`node --test tests/*.test.js`): **Passed** — `5/5` tests passed (health 200, 404 JSON, malformed JSON 400, CORS allow `localhost:5173` with credentials, CORS reject unauthorized origin with `403`).
+- `node src/server.js` startup + live `Invoke-WebRequest` probe: **Passed** — `/api/health` returned `200` JSON; `/api/unknown` returned `404`.
+- `npm audit` in `server/`: Reported `2 moderate severity vulnerabilities` in `minimatch` via devDependency `nodemon` (`0` in runtime deps).
+
+### Remaining Tasks
+- Await explicit authorization to begin **Phase 4 — MongoDB Connection**.

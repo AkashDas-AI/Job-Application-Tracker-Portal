@@ -1,57 +1,29 @@
 # 07 — Backend Architecture
 
-> **Implementation Status:** `Phase 0 — Planned Architecture`
-> No backend server files have been created yet. This document defines the planned Express.js architecture for Phases 1–5.
+> **Implementation Status:** `Phase 3 — Express Foundation Implemented`
+> - **Implemented:** Express 5 (`app.js` separated from `server.js`), `config/env.js` (`dotenv`), `helmet`, credentialed `cors` (dynamic origin check against `CLIENT_URL`), `express.json({ limit: '10kb' })`, `express-rate-limit`, `AppError`, `notFoundHandler`, centralized `errorHandler`, `GET /api/health`, and `node:test` integration tests (`tests/app.test.js`).
+> - **Planned (Phases 4–7):** MongoDB/Mongoose connection (`Phase 4`), Auth/JWT/Cookies/CSRF (`Phase 5`), Job Application CRUD (`Phase 6`), and Dashboard Analytics (`Phase 7`).
 
 ---
 
-## 1. Express Server Architecture (Planned)
+## 1. Implemented Express Server Architecture (`server/src/`)
 
-The backend will live in `server/` and follow a modular **Routes → Middleware → Controllers → Models** architecture:
-
-- **`server.js`:** Initializes Express, loads environment variables, connects to MongoDB, registers global middleware (`cors`, `helmet`, `express.json`, `morgan`), mounts API routers, and attaches the centralized error handler.
-- **`config/`:** Database connection helper (`db.js`) and environment configuration validation.
-- **`routes/`:** Maps HTTP methods and URL paths to middleware chains and controller functions.
-- **`middleware/`:** Handles JWT authentication (`protect`), request validation (`validate`), and centralized error formatting (`errorHandler`).
-- **`controllers/`:** Contains request/response orchestration, ownership verification, and business logic.
-- **`models/`:** Defines Mongoose schemas, hooks, and indexes.
-- **`utils/`:** Reusable helpers such as JWT signing, async error wrappers, and custom `AppError` classes.
-
----
-
-## 2. Planned Route & Controller Map
-
-| Router File | Base Path | Controller | Responsibility |
-| :--- | :--- | :--- | :--- |
-| `authRoutes.js` | `/api/auth` | `authController.js` | Register, login, get current user profile |
-| `applicationRoutes.js` | `/api/applications` | `applicationController.js` | Application CRUD, search/filter/sort, dashboard stats |
+- **`server.js`:** Imports `app` and `env`, starts HTTP listener on `env.port`, and handles startup errors.
+- **`app.js`:** Configures global middleware and mounts `/api` routes without binding a port (enabling isolated `node:test` testing).
+- **`config/env.js`:** Loads `.env` via `dotenv` and exports `{ port, nodeEnv, clientUrl }`.
+- **`routes/index.js` & `routes/healthRoutes.js`:** Mounts `/api/health`.
+- **`controllers/healthController.js`:** `getHealth` returns `200 OK` with `{ success: true, status: 'ok', message, timestamp }`.
+- **`middleware/rateLimiter.js`:** Limits `/api/*` to `100` requests per `15` minutes per IP.
+- **`middleware/errorMiddleware.js`:** `notFoundHandler` creates `404` `AppError`; `errorHandler` formats malformed JSON (`400`), operational errors, and safe `500` responses (`{ success: false, message, errors }`).
+- **`utils/AppError.js`:** Operational error class with `statusCode`, `errors`, and `isOperational`.
 
 ---
 
-## 3. Planned Middleware Pipeline
+## 2. Implemented Middleware Pipeline
 
-1. **Security & Parsing:** `helmet()` → `cors(corsOptions)` → `express.json()`
-2. **Logging (Dev):** `morgan('dev')`
-3. **Route Matching:** `/api/auth/*` or `/api/applications/*`
-4. **Authentication (`protect`):** Extracts Bearer token from `Authorization` header, verifies JWT, attaches `req.user`.
-5. **Validation:** Validates `req.body`, `req.params`, and `req.query`; returns `400 Bad Request` on invalid input.
-6. **Controller Execution:** Executes business logic and Mongoose queries.
-7. **404 Not Found Handler:** Catches unmatched routes.
-8. **Centralized Error Handler:** Converts operational errors, Mongoose `ValidationError`, `CastError` (invalid `ObjectId`), and duplicate key errors (`11000`) into clean JSON responses.
-
----
-
-## 4. Error Handling Strategy (Planned)
-
-Standardized JSON error format:
-
-```json
-{
-  "success": false,
-  "message": "Human-readable error description",
-  "errors": []
-}
-```
-
-- **Development mode:** May include stack traces for debugging.
-- **Production mode:** Hides internal stack traces and returns safe error messages only.
+1. `helmet()` — Protective HTTP headers (`X-Content-Type-Options`, etc.)
+2. `cors({ origin: dynamicCheck(CLIENT_URL), credentials: true })` — Rejects unauthorized origins with `403` and never uses wildcard `*`
+3. `express.json({ limit: '10kb' })` — Parses JSON bodies
+4. `apiLimiter` + `apiRoutes` (`/api/health`)
+5. `notFoundHandler` — Catches unmatched routes (`404`)
+6. `errorHandler` — Centralized JSON error formatter

@@ -46,12 +46,19 @@ VITE_API_URL=http://localhost:5000/api
 
 ---
 
-## 4. Frontend Startup & Build Commands (`client/` — Phase 2 Verified)
+## 4. Startup, Build & Test Commands (Verified)
 
+### Frontend (`client/` — Phase 2)
 ```powershell
 cd client
 npm run dev     # Starts Vite dev server on http://localhost:5173
 npm run build   # Builds production bundle into client/dist/
 ```
 
-*(Backend commands in `server/` will be added in Phase 3.)*
+### Backend (`server/` — Phase 3)
+```powershell
+cd server
+npm run dev     # Starts Express server with nodemon on port 5000
+npm start       # Starts Express server with node
+npm test        # Runs automated node:test suite (tests/*.test.js)
+```

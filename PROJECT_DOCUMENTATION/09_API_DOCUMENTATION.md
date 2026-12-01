@@ -1,8 +1,8 @@
 # 09 — API Documentation
 
-> **Implementation Status:** `Phase 0 — Planned API Specification`
-> **Implemented Endpoints:** `0` (None implemented yet).
-> All endpoints below are **planned** for Phases 3–5 and will be updated with exact request/response payloads and verified status codes as they are built.
+> **Implementation Status:** `Phase 3 — Health Endpoint Implemented; Auth & CRUD Planned`
+> - **Implemented & Verified:** `GET /api/health`
+> - **Planned (Phases 5–7):** `/api/auth/*` and `/api/applications/*`
 
 ---
 
@@ -22,7 +22,7 @@
 
 | Domain | Method | Endpoint | Auth Required | Purpose | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Health** | `GET` | `/api/health` | No | Server health check | Planned |
+| **Health** | `GET` | `/api/health` | No | Server health check | **Implemented & Verified** |
 | **Auth** | `POST` | `/api/auth/register` | No | Register a new user account | Planned |
 | **Auth** | `POST` | `/api/auth/login` | No | Authenticate user and issue JWT | Planned |
 | **Auth** | `GET` | `/api/auth/me` | Yes | Get currently authenticated user profile | Planned |

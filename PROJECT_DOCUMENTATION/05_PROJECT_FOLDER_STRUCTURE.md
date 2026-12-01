@@ -34,10 +34,18 @@ Job Application Tracker Portal/
 │   ├── package-lock.json           # Generated lockfile for npm ci
 │   └── vite.config.js
 ├── server/
-│   ├── src/                        # Express source root (empty, ready for Phase 3)
-│   ├── tests/                      # Backend test directory (empty, ready for Phase 9)
+│   ├── src/
+│   │   ├── config/env.js
+│   │   ├── controllers/healthController.js
+│   │   ├── middleware/{errorMiddleware,rateLimiter}.js
+│   │   ├── routes/{healthRoutes,index}.js
+│   │   ├── utils/AppError.js
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── tests/app.test.js           # Automated node:test suite (5/5 passing)
 │   ├── .env.example                # Safe backend env template
-│   └── package.json                # Backend manifest (Phase 1 baseline)
+│   ├── package.json
+│   └── package-lock.json           # Generated lockfile for npm ci
 ├── PROJECT_DOCUMENTATION/          # Central technical knowledge base (22 docs + assets/)
 ├── .gitattributes                  # Cross-platform line-ending rules
 ├── .gitignore                      # Excludes node_modules/, .env, dist/, logs, caches

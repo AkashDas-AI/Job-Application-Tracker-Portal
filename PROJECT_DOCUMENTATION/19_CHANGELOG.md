@@ -55,5 +55,14 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Added email format validation in `LoginPage.jsx`.
 - Recorded `npm audit` (`0 vulnerabilities`), updated `vite build` timing, and logged unverified Chrome DevTools browser check in `14_TESTING_AND_VALIDATION.md`.
 
+## [Phase 3 / v0.3.0] — 2026-12-02
+
+### Added
+- Installed Express 5, `dotenv`, `cors`, `helmet`, `express-rate-limit`, `express-validator`, and `nodemon` locally in `server/` with `server/package-lock.json`.
+- Implemented `server/src/{app,server}.js`, `config/env.js`, `utils/AppError.js`, `middleware/{rateLimiter,errorMiddleware}.js`, `controllers/healthController.js`, `routes/{healthRoutes,index}.js`, and `tests/app.test.js` (`5/5` passing).
+
+### Modified
+- Updated `01_PROJECT_OVERVIEW.md`, `03_TECH_STACK_AND_DEPENDENCIES.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `07_BACKEND_ARCHITECTURE.md`, `09_API_DOCUMENTATION.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `INDEX.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

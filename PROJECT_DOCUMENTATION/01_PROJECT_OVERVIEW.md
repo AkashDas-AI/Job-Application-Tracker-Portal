@@ -85,8 +85,8 @@ This project solves these problems by providing a dedicated, authenticated, data
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 0** | Documentation Initialization | Pre-Day 1 | `PROJECT_DOCUMENTATION/` structure, index, governance rules, baseline specs | **Completed** |
 | **Phase 1** | Setup | Day 1–2 | Tooling verification, root configs (`.gitignore`, `.nvmrc`, `.gitattributes`), `client/` & `server/` base structure, `.env.example` | **Completed** |
-| **Phase 2** | Frontend Creation | Day 3–7 | React + Vite + Tailwind CSS, React Router, layout, reusable components, pages | **Completed (Current)** |
-| **Phase 3** | Backend Setup | Day 8–10 | Node.js + Express server, REST architecture, routes, controllers, middleware, validation | Planned |
+| **Phase 2** | Frontend Creation | Day 3–7 | React + Vite + Tailwind CSS, React Router, layout, reusable components, pages | **Completed** |
+| **Phase 3** | Backend Setup | Day 8–10 | Node.js + Express server, REST architecture, routes, controllers, middleware, validation | **Completed (Current)** |
 | **Phase 4** | MongoDB Connection | Day 11–12 | MongoDB Atlas config, Mongoose integration, `User` & `Application` models, indexes | Planned |
 | **Phase 5** | Authentication | Day 13–16 | Registration, login, `bcryptjs`, JWT, HTTP-only cookies, CSRF, route protection | Planned |
 | **Phase 6** | Job Application CRUD | Day 17–21 | Create, read, update, delete, status management, search, ownership checks, integration | Planned |

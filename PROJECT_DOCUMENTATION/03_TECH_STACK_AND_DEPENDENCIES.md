@@ -1,9 +1,9 @@
 # 03 — Tech Stack and Dependencies
 
-> **Implementation Status:** `Phase 2 — Frontend Dependencies Installed; Backend Planned`
+> **Implementation Status:** `Phase 3 — Frontend & Base Backend Dependencies Installed`
 > - **Verified System Tools:** `Node.js v22.23.2`, `npm 12.0.2`, `Git 2.51.0.windows.2`
 > - **Installed Frontend Packages (`client/package.json`):** Installed locally in `client/node_modules/` with `client/package-lock.json`.
-> - **Installed Backend Packages (`server/package.json`):** `0` (Planned for Phases 3–5).
+> - **Installed Backend Packages (`server/package.json`):** Core Express & security packages installed locally in `server/node_modules/` with `server/package-lock.json` (DB/auth packages deferred to Phases 4–5).
 
 ---
 
@@ -35,21 +35,22 @@
 
 ---
 
-## 3. Planned Backend Technologies & Packages (`server/`)
+## 3. Backend Technologies & Packages (`server/`) — Phase 3 Installed + Planned
 
-| Package / Tool | Purpose | Installed Version |
+| Package / Tool | Purpose | Installed Version (`server/package.json`) |
 | :--- | :--- | :--- |
-| `express` | HTTP server, REST API routing, and middleware framework | *Not yet installed (Phase 3)* |
+| `express` | HTTP server, REST API routing, and middleware framework | `^5.3.0` |
+| `dotenv` | Loads local environment variables from `.env` | `^18.0.10` |
+| `cors` | Cross-Origin Resource Sharing configuration with credentials | `^2.8.6` |
+| `helmet` | Sets protective HTTP security headers | `^8.3.0` |
+| `express-rate-limit` | Protects API endpoints from excessive requests | `^8.7.5` |
+| `express-validator` | Request payload validation and sanitization | `^7.3.2` |
+| `nodemon` | Auto-restarts dev server on file changes | `^3.1.14` (devDependency) |
 | `mongoose` | MongoDB ODM for schemas, validation, relationships, and indexes | *Not yet installed (Phase 4)* |
-| `dotenv` | Loads local environment variables from `.env` | *Not yet installed (Phase 3)* |
 | `bcryptjs` | Password hashing and salt verification | *Not yet installed (Phase 5)* |
 | `jsonwebtoken` | Signing and verifying JSON Web Tokens (JWT) | *Not yet installed (Phase 5)* |
 | `cookie-parser` | Parses HTTP-only cookies on incoming requests | *Not yet installed (Phase 5)* |
-| `helmet` | Sets protective HTTP security headers | *Not yet installed (Phase 3/5)* |
-| `cors` | Cross-Origin Resource Sharing configuration with credentials | *Not yet installed (Phase 3)* |
-| `express-rate-limit` | Protects auth and API endpoints from brute-force/abuse | *Not yet installed (Phase 5)* |
-| `express-validator` | Request payload validation and sanitization | *Not yet installed (Phase 3)* |
-| CSRF Protection (e.g., double-submit cookie / `SameSite` + origin check) | Protects cookie-based auth mutations against CSRF | *Not yet installed (Phase 5)* |
+| CSRF Protection | Protects cookie-based auth mutations against CSRF | *Not yet installed (Phase 5)* |
 
 ---
 
