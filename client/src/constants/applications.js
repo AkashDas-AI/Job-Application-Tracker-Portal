@@ -1,0 +1,110 @@
+export const APPLICATION_STATUSES = [
+  'Applied',
+  'Under Review',
+  'Shortlisted',
+  'Interview',
+  'Offer',
+  'Rejected',
+];
+
+export const JOB_TYPES = [
+  'Full-Time',
+  'Part-Time',
+  'Internship',
+  'Contract',
+  'Remote',
+];
+
+export const STATUS_BADGE_STYLES = {
+  Applied: 'bg-blue-50 text-blue-700 ring-blue-200',
+  'Under Review': 'bg-amber-50 text-amber-700 ring-amber-200',
+  Shortlisted: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+  Interview: 'bg-purple-50 text-purple-700 ring-purple-200',
+  Offer: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  Rejected: 'bg-rose-50 text-rose-700 ring-rose-200',
+};
+
+/**
+ * Synthetic demonstration dataset for Phase 2 UI rendering.
+ * Replaced by live MongoDB/Express API data in Phase 6–7.
+ */
+export const MOCK_APPLICATIONS = [
+  {
+    id: 'demo-1',
+    company: 'Northstar Systems',
+    position: 'Junior Full Stack Developer',
+    location: 'Bengaluru, India',
+    jobType: 'Full-Time',
+    salary: '10 LPA',
+    jobUrl: 'https://careers.northstar.example/jobs/101',
+    appliedDate: '2026-11-18',
+    applicationDeadline: '2026-12-10',
+    status: 'Interview',
+    notes: 'Completed technical screening; system design round scheduled.',
+  },
+  {
+    id: 'demo-2',
+    company: 'CloudPulse Labs',
+    position: 'Frontend React Intern',
+    location: 'Remote',
+    jobType: 'Internship',
+    salary: '35,000 INR/mo',
+    jobUrl: 'https://cloudpulse.example/careers/react-intern',
+    appliedDate: '2026-11-22',
+    applicationDeadline: '2026-12-08',
+    status: 'Shortlisted',
+    notes: 'Portfolio link reviewed by engineering manager.',
+  },
+  {
+    id: 'demo-3',
+    company: 'Vertex FinTech',
+    position: 'Software Engineer I (MERN)',
+    location: 'Hyderabad, India',
+    jobType: 'Full-Time',
+    salary: '12 LPA',
+    jobUrl: 'https://vertexfintech.example/jobs/swe1',
+    appliedDate: '2026-11-25',
+    applicationDeadline: '2026-12-15',
+    status: 'Under Review',
+    notes: 'Submitted online assessment on HackerRank.',
+  },
+  {
+    id: 'demo-4',
+    company: 'Harbor Analytics',
+    position: 'Backend Node.js Developer',
+    location: 'Pune, India',
+    jobType: 'Full-Time',
+    salary: '11.5 LPA',
+    jobUrl: 'https://harbor.example/careers/backend',
+    appliedDate: '2026-11-10',
+    applicationDeadline: '2026-11-30',
+    status: 'Offer',
+    notes: 'Received verbal offer; reviewing compensation breakdown.',
+  },
+  {
+    id: 'demo-5',
+    company: 'BrightPath Digital',
+    position: 'Web Developer',
+    location: 'Remote',
+    jobType: 'Contract',
+    salary: '50,000 INR/mo',
+    jobUrl: 'https://brightpath.example/jobs/web',
+    appliedDate: '2026-11-05',
+    applicationDeadline: '2026-11-20',
+    status: 'Rejected',
+    notes: 'Role closed due to internal transfer.',
+  },
+  {
+    id: 'demo-6',
+    company: 'Skyline Commerce',
+    position: 'Associate Software Engineer',
+    location: 'Chennai, India',
+    jobType: 'Full-Time',
+    salary: '9 LPA',
+    jobUrl: 'https://skyline.example/jobs/ase',
+    appliedDate: '2026-11-29',
+    applicationDeadline: '2026-12-20',
+    status: 'Applied',
+    notes: 'Applied via university placement referral.',
+  },
+];
