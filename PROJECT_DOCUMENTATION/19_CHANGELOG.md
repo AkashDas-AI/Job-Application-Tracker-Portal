@@ -1,0 +1,42 @@
+# 19 — Changelog
+
+All notable changes to the **Job Application Tracker Portal** project will be documented in this file.
+
+---
+
+## [Phase 0 / v0.0.1] — 2026-12-02
+
+### Added
+- Created `PROJECT_DOCUMENTATION/` central technical knowledge base.
+- Added documentation index (`README.md`) and mandatory documentation maintenance rules.
+- Added baseline specifications (`01` through `19`) clearly distinguishing planned MERN architecture from current Phase 0 status.
+- Added `assets/` subfolders (`architecture/`, `database/`, `api/`, `screenshots/`).
+- Recorded initial session in `17_EXECUTION_LOG.md`.
+
+## [Phase 0 / v0.0.2] — 2026-12-02
+
+### Added
+- `20_ENVIRONMENT_SETUP_AND_RESTORATION.md` covering project-local vs. system-level resources, `.nvmrc`, `package-lock.json`, `npm ci` restoration, and troubleshooting.
+- `21_CLEANUP_AND_ARCHIVAL_GUIDE.md` covering safe cleanup of `node_modules/` and `dist/`, secret exclusion checks, Git archival, and machine restoration.
+
+### Modified
+- Updated `README.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `16_GITHUB_AND_VERSION_CONTROL.md`, and `17_EXECUTION_LOG.md`.
+
+## [Phase 1 / v0.1.0] — 2026-12-02
+
+### Added
+- Root configuration files: `.gitignore`, `.gitattributes`, `.nvmrc` (`22.23.2`), `LICENSE`, and `README.md`.
+- Base `client/` and `server/` directory structure (`client/src`, `client/public`, `server/src`, `server/tests`), `package.json` manifests, and `.env.example` templates.
+
+### Modified
+- Synchronized `01_PROJECT_OVERVIEW.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `08_DATABASE_DESIGN.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `16_GITHUB_AND_VERSION_CONTROL.md`, `17_EXECUTION_LOG.md`, `20_ENVIRONMENT_SETUP_AND_RESTORATION.md`, and `PROJECT_DOCUMENTATION/README.md` with Phase 1 state and Master Plan alignment.
+
+## [Phase 1 / v0.1.1] — 2026-12-02
+
+### Changed
+- Renamed `PROJECT_DOCUMENTATION/README.md` to `PROJECT_DOCUMENTATION/INDEX.md` and updated the link in root `README.md`.
+- Aligned `03_TECH_STACK_AND_DEPENDENCIES.md` with the complete MERN, security, and deployment stack (clearly marked as planned).
+- Aligned `10_AUTHENTICATION_AND_SECURITY.md` with HTTP-only cookies, CSRF protection, Helmet, CORS, rate limiting, and `express-validator` (clearly marked as planned).
+
+### Modified / Removed / Fixed
+- None (initial setup).
