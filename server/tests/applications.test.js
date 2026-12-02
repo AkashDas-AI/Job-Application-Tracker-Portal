@@ -16,6 +16,7 @@ const inMemoryApps = new Map();
 
 const origUserFindById = User.findById;
 const origAppCreate = JobApplication.create;
+const origAppCountDocuments = JobApplication.countDocuments;
 const origAppFind = JobApplication.find;
 const origAppFindById = JobApplication.findById;
 
@@ -54,15 +55,29 @@ function installMocks() {
     return record;
   };
 
+  JobApplication.countDocuments = async (filter) => {
+    return Array.from(inMemoryApps.values()).filter((item) => {
+      if (filter.user && String(item.user) !== String(filter.user)) return false;
+      if (filter.status && item.status !== filter.status) return false;
+      return true;
+    }).length;
+  };
+
   JobApplication.find = (filter) => {
     const list = Array.from(inMemoryApps.values()).filter((item) => {
       if (filter.user && String(item.user) !== String(filter.user)) return false;
       if (filter.status && item.status !== filter.status) return false;
       return true;
     });
-    return {
-      sort: async () => list,
+    const chain = {
+      sort: () => chain,
+      skip: (n) => {
+        list.splice(0, n);
+        return chain;
+      },
+      limit: async (n) => list.slice(0, n),
     };
+    return chain;
   };
 
   JobApplication.findById = async (id) => {
@@ -73,6 +88,7 @@ function installMocks() {
 function restoreMocks() {
   User.findById = origUserFindById;
   JobApplication.create = origAppCreate;
+  JobApplication.countDocuments = origAppCountDocuments;
   JobApplication.find = origAppFind;
   JobApplication.findById = origAppFindById;
 }
