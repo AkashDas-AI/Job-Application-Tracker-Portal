@@ -1,8 +1,7 @@
 # 10 — Authentication and Security
 
-> **Implementation Status:** `Phase 5 — Authentication & Security Implemented & Live-Verified (Atlas + Browser E2E)`
-> - **Implemented:** Registration (`POST /api/auth/register`), login (`POST /api/auth/login`), logout (`POST /api/auth/logout`), current user (`GET /api/auth/me`), CSRF token issuance (`GET /api/auth/csrf-token`), `bcryptjs` (`12` rounds), `HS256` JWT in `HttpOnly` cookies, Signed Double-Submit Cookie CSRF, `helmet`, credentialed `cors`, `authLimiter`, `express-validator`, and frontend `AuthContext` + `ProtectedRoute` / `GuestRoute`.
-> - **Planned (Phase 6):** Per-user application ownership authorization checks on `/api/applications/:id`.
+> **Implementation Status:** `Implemented & Verified (Phases 5–10 Complete)`
+> - **Implemented:** Registration (`POST /api/auth/register`), login (`POST /api/auth/login`), logout (`POST /api/auth/logout`), current user (`GET /api/auth/me`), CSRF token issuance (`GET /api/auth/csrf-token`), `bcryptjs` (`12` rounds), `HS256` JWT in `HttpOnly` cookies, Signed Double-Submit Cookie CSRF, `helmet`, credentialed `cors`, `authLimiter`, `express-validator`, per-user ownership isolation (`403`/`404`) on `/api/applications/:id`, and frontend `AuthContext` + `ProtectedRoute` / `GuestRoute`.
 
 ---
 

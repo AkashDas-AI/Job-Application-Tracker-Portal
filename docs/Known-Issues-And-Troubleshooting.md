@@ -1,7 +1,7 @@
-# 18 — Known Issues and Troubleshooting
+# Known Issues and Troubleshooting
 
-> **Implementation Status:** `Phase 3 — 1 Deferred Dev-Only Advisory`
-> Active bugs, error messages, root causes, and solutions encountered during development will be logged here.
+> **Implementation Status:** `1 Deferred Dev-Only Advisory (KI-01); 2 Resolved Operational Issues (KI-02, KI-03)`
+> Active advisories, root causes, and verified solutions encountered during development are logged here.
 
 ---
 

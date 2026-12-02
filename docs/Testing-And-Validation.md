@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Current Verification Summary (Phase 0 – Phase 2)
+## 1. Verification Summary (Phases 0 – 10)
 
 | Check | Scope | Result | Verified At |
 | :--- | :--- | :--- | :--- |
@@ -30,7 +30,7 @@
 | Live MongoDB Atlas Connectivity | Atlas `JobTrackerCluster` (`M0 Free`, `job_tracker`), `User` `email_1` (`11000`), `JobApplication` indexes/ref, `npm start` + `/api/health` | **Passed** (`200 OK`, `email_1` unique enforced, `11000` verified, temp docs cleaned) | 2026-12-02 |
 | Backend Dependency Audit | `npm audit --omit=dev` & `npm audit` in `server/` | **Prod:** `0` vulnerabilities; **Dev:** `2 moderate` (`minimatch@10.2.6` via `nodemon@3.1.14`, deferred) | 2026-12-02 |
 | Phase 9 Expanded Backend Suite & Coverage | `npm test` (`node --test tests/*.test.js`) in `server/` (`edge_cases.test.js` + auth/CSRF/DB lifecycle additions) | **Passed** (`26/26` tests across `6` suites; covers expired/malformed/bad-sig JWT, missing CSRF header/cookie, post-logout `401`, DB failure/disconnect) | 2026-12-02 |
-| Phase 9 Frontend Service & CSRF Unit Tests | `node --test tests/*.test.js` in `client/` (mocked Axios adapter) | **Passed** (`2/2` tests: `apiClient` CSRF memory cache & logout clear, `applicationService`/`authService` unwrap & error propagation) | 2026-12-02 |
+| Phase 9 Frontend Service & CSRF Unit Tests | `npm test` (`node --test tests/*.test.js`) in `client/` (mocked Axios adapter) | **Passed** (`2/2` tests: `apiClient` CSRF memory cache & logout clear, `applicationService`/`authService` unwrap & error propagation) | 2026-12-02 |
 | Phase 9 Deadline Workflow Chrome E2E | Live Chrome (`localhost:5173` → `localhost:5000`): create with deadline, reload, dashboard upcoming, edit deadline, `Offer` exclusion, cleanup | **Passed** (`8/8` steps; confirmed prior `fill_form` issue was Chrome spinbutton automation, not an app defect) | 2026-12-02 |
 | Phase 9 Server Restart Persistence Check | Subprocess `server.js` (`PORT=5099`) create → stop → restart → login & verify `GET /api/applications` | **Passed** (`persistedCount: 1` across restart against Atlas `job_tracker`; temp users/apps cleaned) | 2026-12-02 |
 | Phase 9 Live Atlas Integration Suite | Two-user registration/isolation (`403`), `$facet` stats, `C++` search, `deadline_asc`, CRUD, cleanup (`job_tracker`) | **Passed** (`2` isolated users, `4` apps tested, temp records cleaned) | 2026-12-02 |
