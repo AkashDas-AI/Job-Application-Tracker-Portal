@@ -81,5 +81,13 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Modified
 - Updated `server/.env.example`, `server/tests/app.test.js`, and `PROJECT_DOCUMENTATION/{01,03,05,07,08,14,17,19,INDEX}.md`.
 
+## [Phase 4 / v0.4.1] — 2026-12-02
+
+### Fixed
+- Added Windows loopback-DNS SRV fallback in `server/src/config/database.js` (`KI-02` resolved).
+
+### Verified
+- Verified live MongoDB Atlas (`JobTrackerCluster` M0 Free, `job_tracker` DB) connection, `User` `email_1` unique index (`11000`), `JobApplication` indexes/relationship, and `npm start` + `/api/health` (`200 OK`).
+
 ### Modified / Removed / Fixed
 - None (initial setup).

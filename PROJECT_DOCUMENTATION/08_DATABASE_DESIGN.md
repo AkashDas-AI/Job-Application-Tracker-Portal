@@ -1,8 +1,7 @@
 # 08 — Database Design
 
-> **Implementation Status:** `Phase 4 — Mongoose Connection & Models Implemented (Live Atlas Connectivity Not Yet Verified)`
-> - **Implemented:** `server/src/config/database.js` (`connectDatabase`, `disconnectDatabase`, lifecycle events), `server/src/models/User.js`, and `server/src/models/JobApplication.js`, verified via automated `node:test` schema validation (`4/4` tests).
-> - **Not Verified:** Live MongoDB Atlas cluster connection (awaiting owner's `server/.env` configuration).
+> **Implementation Status:** `Phase 4 — Mongoose Connection, Models & Live Atlas Connectivity Verified`
+> - **Implemented & Verified:** `server/src/config/database.js` (`connectDatabase`, `disconnectDatabase`, Windows loopback DNS SRV fallback), `server/src/models/User.js`, and `server/src/models/JobApplication.js`, verified via `11/11` automated tests and live MongoDB Atlas integration (`JobTrackerCluster` M0 Free, `job_tracker` DB, `email_1` unique index `11000` check, and `JobApplication` indexes/relationship).
 
 ---
 

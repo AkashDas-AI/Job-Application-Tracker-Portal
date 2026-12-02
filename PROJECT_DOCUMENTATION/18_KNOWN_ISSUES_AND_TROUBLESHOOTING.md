@@ -17,4 +17,8 @@
 
 ## 2. Resolved Issues Log
 
-*No issues encountered yet.*
+### KI-02: `querySrv ECONNREFUSED` on Windows for `mongodb+srv://` (`server/src/config/database.js`)
+- **Error Message:** `Error: querySrv ECONNREFUSED _mongodb._tcp.<cluster-host>`
+- **Root Cause:** On Windows, Node.js's c-ares DNS resolver defaulted to loopback `[ '127.0.0.1' ]`, which refused SRV queries even though OS DNS resolved the cluster shards.
+- **Solution Applied:** Added an automatic loopback-DNS guard in `connectDatabase()` (`server/src/config/database.js`) that sets `dns.setServers(['8.8.8.8', '1.1.1.1'])` only when `uri.startsWith('mongodb+srv://')` and `dns.getServers()` contains only loopback addresses (`127.0.0.1` / `::1`).
+- **Verification:** Live Atlas connection, index creation, and `npm start` + `/api/health` (`200 OK`) all succeeded immediately after applying the fix.

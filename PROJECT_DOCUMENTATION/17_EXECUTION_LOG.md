@@ -312,3 +312,26 @@
 
 ### Remaining Tasks
 - Await owner's Atlas `server/.env` setup (optional live test) and explicit authorization to begin **Phase 5 — Authentication**.
+
+---
+
+## Session 11 — Phase 4: Live MongoDB Atlas Integration & Verification
+
+- **Date & Time:** `2026-12-02 10:46 IST`
+- **Development Phase:** Phase 4 — MongoDB Connection (Atlas Integration)
+- **Objective:** Configure MongoDB Atlas (`Job-Application-Tracker-Portal` / `JobTrackerCluster` M0 Free), create least-privilege `job_tracker` DB user and current-IP Network Access, configure local `server/.env`, and verify live Atlas connectivity, unique indexes, relationships, and `npm start` + `/api/health`.
+
+### Files Modified
+- `server/.env` (local only; ignored by `.gitignore`, never committed)
+- `server/src/config/database.js` (added Windows loopback-DNS SRV fallback for `mongodb+srv://`)
+- `PROJECT_DOCUMENTATION/{08,14,17,18,19}.md`
+
+### Tests Performed & Actual Results
+- **Live Atlas Connectivity:** **Passed** — `connectDatabase()` connected to `job_tracker` (`readyState === 1`), duplicate-connection guard verified.
+- **`User` Index & Duplicate Check:** **Passed** — `email_1` unique index created; duplicate email insert threw MongoDB error code `11000`; temp doc deleted.
+- **`JobApplication` Indexes & Ref:** **Passed** — `{ user: 1, createdAt: -1 }` and `{ user: 1, status: 1 }` created; `ObjectId` ref populated; invalid status rejected; temp doc deleted.
+- **`npm start` + `GET /api/health`:** **Passed** — `MongoDB connected (db: job_tracker)` logged before `Server running in development mode on port 5000`; `/api/health` returned `200 OK`.
+- **`npm test`:** **Passed** (`11/11` tests).
+
+### Remaining Tasks
+- Await explicit authorization to begin **Phase 5 — Authentication**.
