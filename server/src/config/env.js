@@ -9,7 +9,7 @@ function isTestRunnerProcess() {
 }
 
 /**
- * Validates Phase 3 & Phase 4 environment variables and returns normalized config.
+ * Validates Phase 3–5 environment variables and returns normalized config.
  * Throws a descriptive Error without exposing secret values.
  */
 export function validateEnv(rawEnv = process.env, options = {}) {
@@ -44,13 +44,13 @@ export function validateEnv(rawEnv = process.env, options = {}) {
     errors.push('CLIENT_URL must be a valid URL (e.g., http://localhost:5173).');
   }
 
-  const requireMongoUri =
+  const isTestContext =
     options.requireMongoUri !== undefined
-      ? options.requireMongoUri
-      : nodeEnv !== 'test' && !isTestRunnerProcess();
+      ? !options.requireMongoUri
+      : nodeEnv === 'test' || isTestRunnerProcess();
 
   const mongoUri = rawEnv.MONGO_URI?.trim() || '';
-  if (requireMongoUri && !mongoUri) {
+  if (!isTestContext && !mongoUri) {
     errors.push('MONGO_URI is required to connect to MongoDB.');
   } else if (
     mongoUri &&
@@ -59,6 +59,19 @@ export function validateEnv(rawEnv = process.env, options = {}) {
   ) {
     errors.push('MONGO_URI must start with mongodb:// or mongodb+srv://.');
   }
+
+  const jwtSecret = rawEnv.JWT_SECRET?.trim() || '';
+  if (!isTestContext && !jwtSecret) {
+    errors.push('JWT_SECRET is required for authentication.');
+  } else if (nodeEnv === 'production' && jwtSecret.length < 32) {
+    errors.push('JWT_SECRET must be at least 32 characters in production.');
+  }
+
+  const jwtExpiresIn = rawEnv.JWT_EXPIRES_IN?.trim() || '7d';
+  const cookieSecure =
+    rawEnv.COOKIE_SECURE !== undefined
+      ? rawEnv.COOKIE_SECURE === 'true'
+      : nodeEnv === 'production';
 
   if (errors.length > 0) {
     throw new Error(`Invalid environment configuration: ${errors.join(' ')}`);
@@ -69,6 +82,9 @@ export function validateEnv(rawEnv = process.env, options = {}) {
     nodeEnv,
     clientUrl,
     mongoUri,
+    jwtSecret: jwtSecret || (isTestContext ? 'test_only_jwt_secret_not_for_production_use_32c' : ''),
+    jwtExpiresIn,
+    cookieSecure,
   };
 }
 
