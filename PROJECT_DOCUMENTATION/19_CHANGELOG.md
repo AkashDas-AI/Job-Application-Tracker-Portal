@@ -142,3 +142,13 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 
 ### Modified / Removed / Fixed
 - None (initial setup).
+
+## [Phase 9 / v0.9.0] — 2026-12-02
+
+### Added
+- `server/tests/edge_cases.test.js` expanding the backend test suite to `24/24` passing tests (`6` suites) with `96.25%` line coverage.
+
+### Verified
+- Executed live MongoDB Atlas two-user isolation, `$facet` stats, and query/CRUD integration tests (`job_tracker`).
+- Executed live Chrome E2E verification across User Journeys 1–6 and responsive checks (`375px`, `768px`, `1440px`).
+- Verified `client/` production build (`vite build`) and dependency audits (`0` production vulnerabilities in both `client/` and `server/`).

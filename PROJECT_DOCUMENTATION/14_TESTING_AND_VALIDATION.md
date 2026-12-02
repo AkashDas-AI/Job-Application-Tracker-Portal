@@ -1,6 +1,6 @@
 # 14 — Testing and Validation
 
-> **Implementation Status:** `Phase 0 — Documentation Initialization Only`
+> **Implementation Status:** `Phase 9 — Comprehensive Testing & Validation Completed`
 > **Rule:** Never mark a test as passed unless it has actually been executed and verified.
 
 ---
@@ -29,19 +29,23 @@
 | Missing / Invalid / Unreachable `MONGO_URI` Startup | `node src/server.js` with missing, `http://bad`, and `127.0.0.1:27099` URIs | **Passed** (exited cleanly before binding port; no credentials logged) | 2026-12-02 |
 | Live MongoDB Atlas Connectivity | Atlas `JobTrackerCluster` (`M0 Free`, `job_tracker`), `User` `email_1` (`11000`), `JobApplication` indexes/ref, `npm start` + `/api/health` | **Passed** (`200 OK`, `email_1` unique enforced, `11000` verified, temp docs cleaned) | 2026-12-02 |
 | Backend Dependency Audit | `npm audit --omit=dev` & `npm audit` in `server/` | **Prod:** `0` vulnerabilities; **Dev:** `2 moderate` (`minimatch@10.2.6` via `nodemon@3.1.14`, deferred) | 2026-12-02 |
+| Phase 9 Expanded Backend Suite & Coverage | `node --test --experimental-test-coverage tests/*.test.js` in `server/` (`edge_cases.test.js` added) | **Passed** (`24/24` tests across `6` suites; `96.25%` lines, `85.80%` branches, `97.40%` funcs) | 2026-12-02 |
+| Phase 9 Live Atlas Integration Suite | Two-user registration/isolation (`403`), `$facet` stats, `C++` search, `deadline_asc`, CRUD, cleanup (`job_tracker`) | **Passed** (`2` isolated users, `4` apps tested, temp records cleaned) | 2026-12-02 |
+| Phase 9 Chrome E2E Journeys (1–6) & Responsive | Live Chrome (`localhost:5173` → `localhost:5000`): register, CRUD, reload, dashboard sync, search/filter/sort/reset, logout/re-login, form validation, 404, `375/768/1440` overflow | **Passed** (`6/6` journeys + `3` viewports, `0` 5xx errors, temp data cleaned) | 2026-12-02 |
+| Phase 9 Frontend Build & Audit | `npm run build` & `npm audit` in `client/` | **Passed** (`2887` modules, `0` errors, `1.00s`; `0` vulnerabilities) | 2026-12-02 |
 
 ---
 
-## 2. Planned Test Matrix (Phases 2–9)
+## 2. Test Matrix (Phases 2–9)
 
-| Category | Planned Scope | Status |
+| Category | Scope | Status |
 | :--- | :--- | :--- |
-| **Database & Models** | Schema validation, unique email constraint, password hashing hook | Not Started |
-| **Authentication** | Register, login, duplicate email rejection, invalid password rejection, JWT expiry | Not Started |
-| **Authorization & Security** | Unauthenticated `401` block, cross-user `403`/`404` ownership isolation | Not Started |
-| **Application CRUD APIs** | `POST`, `GET` (list & single), `PUT/PATCH`, `DELETE`, invalid `ObjectId` handling | Not Started |
-| **Search, Filter & Stats** | Status/jobType filters, keyword search, sorting, stats aggregation accuracy | Not Started |
-| **Frontend UI & E2E** | Auth flows, protected routes, form validation, CRUD UI updates, responsive layout | Not Started |
+| **Database & Models** | Schema validation, unique email constraint (`11000`), password hashing (`bcryptjs` 12 rounds), indexes | **Verified** (`database.test.js` + Live Atlas) |
+| **Authentication** | Register, login, duplicate email `409`, invalid password `401`, JWT `HS256` expiry/tamper, `HttpOnly` cookies, CSRF | **Verified** (`auth.test.js` + Live Atlas + E2E) |
+| **Authorization & Security** | Unauthenticated `401` block, cross-user `403`/`404` ownership isolation, mass-assignment whitelist, CORS, Helmet, rate limiters | **Verified** (`app/auth/applications.test.js` + Live Atlas) |
+| **Application CRUD APIs** | `POST`, `GET` (list & single), `PATCH`, `DELETE`, invalid `ObjectId` `400`, empty `PATCH` `400`, repeated `DELETE` `404` | **Verified** (`applications.test.js` + `edge_cases.test.js` + Live Atlas) |
+| **Search, Filter & Stats** | Status filter, regex-escaped keyword search (`C++`), allowlisted sort (`deadline_asc`/`desc`), pagination, `$facet` dashboard stats | **Verified** (`dashboard_filters.test.js` + `edge_cases.test.js` + Live Atlas) |
+| **Frontend UI & E2E** | Auth flows, protected routes, form validation, CRUD UI updates, reload persistence, 21-cell responsive layout, E2E Journeys 1–6 | **Verified** (`vite build` + Chrome DevTools E2E) |
 
 ---
 
