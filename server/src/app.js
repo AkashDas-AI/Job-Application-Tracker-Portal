@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import env from './config/env.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import { notFoundHandler, errorHandler } from './middleware/errorMiddleware.js';
@@ -27,8 +28,9 @@ app.use(
   })
 );
 
-// Parse JSON request bodies
+// Parse JSON request bodies and HTTP-only cookies
 app.use(express.json({ limit: '10kb' }));
+app.use(cookieParser());
 
 // Rate limiting & API routes
 app.use('/api', apiLimiter, apiRoutes);
