@@ -203,10 +203,9 @@ Job-Application-Tracker-Portal/
 - **MongoDB Atlas:** An active cluster and database user with your current IP address allowlisted in Atlas Network Access.
 
 ### 1. Clone the Repository
-> Note: Replace `<username>` after the GitHub repository is created and published in a later stage.
 
 ```bash
-git clone https://github.com/<username>/Job-Application-Tracker-Portal.git
+git clone https://github.com/AkashDas-AI/Job-Application-Tracker-Portal.git
 cd Job-Application-Tracker-Portal
 ```
 
