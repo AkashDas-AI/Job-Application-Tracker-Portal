@@ -2,7 +2,11 @@ import apiClient from '../../../services/apiClient';
 
 export async function listApplications(params = {}) {
   const { data } = await apiClient.get('/applications', { params });
-  return data.applications;
+  return {
+    applications: data.applications,
+    pagination: data.pagination,
+    count: data.count,
+  };
 }
 
 export async function getApplicationById(id) {
