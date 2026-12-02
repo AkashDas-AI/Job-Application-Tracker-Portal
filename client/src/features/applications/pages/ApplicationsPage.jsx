@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search,
@@ -8,18 +8,48 @@ import {
   ExternalLink,
   Pencil,
   Trash2,
+  RefreshCw,
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import Card from '../../../components/ui/Card';
 import Button from '../../../components/ui/Button';
 import StatusBadge from '../../../components/ui/StatusBadge';
 import EmptyState from '../../../components/common/EmptyState';
-import { APPLICATION_STATUSES, MOCK_APPLICATIONS } from '../../../constants/applications';
+import { APPLICATION_STATUSES } from '../../../constants/applications';
+import {
+  listApplications,
+  deleteApplication,
+} from '../services/applicationService';
+
+function formatDate(dateValue) {
+  if (!dateValue) return '';
+  return String(dateValue).split('T')[0];
+}
 
 export default function ApplicationsPage() {
-  const [applications, setApplications] = useState(MOCK_APPLICATIONS);
+  const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
+  const [deletingId, setDeletingId] = useState(null);
+
+  const loadApplications = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const data = await listApplications();
+      setApplications(data);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to load job applications.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadApplications();
+  }, [loadApplications]);
 
   const filtered = useMemo(() => {
     return applications.filter((app) => {
@@ -28,15 +58,28 @@ export default function ApplicationsPage() {
       const matchesSearch =
         !q ||
         app.company.toLowerCase().includes(q) ||
-        app.position.toLowerCase().includes(q) ||
-        app.location.toLowerCase().includes(q);
+        app.jobTitle.toLowerCase().includes(q) ||
+        (app.location || '').toLowerCase().includes(q);
       return matchesStatus && matchesSearch;
     });
   }, [applications, search, statusFilter]);
 
-  const handleDeleteDemo = (id, company) => {
-    setApplications((prev) => prev.filter((item) => item.id !== id));
-    toast.success(`Removed "${company}" from Phase 2 demo list.`);
+  const handleDelete = async (id, company, jobTitle) => {
+    const confirmed = window.confirm(
+      `Delete application for "${jobTitle}" at "${company}"? This cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    setDeletingId(id);
+    try {
+      await deleteApplication(id);
+      setApplications((prev) => prev.filter((item) => item.id !== id));
+      toast.success(`Deleted "${company}" application.`);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to delete application.');
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -86,8 +129,33 @@ export default function ApplicationsPage() {
         </div>
       </Card>
 
-      {/* Applications Grid */}
-      {filtered.length === 0 ? (
+      {/* Loading / Error / Empty / List States */}
+      {loading ? (
+        <div className="flex justify-center py-12">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
+        </div>
+      ) : error ? (
+        <Card className="border-rose-200 bg-rose-50 text-center">
+          <p className="text-sm font-medium text-rose-700">{error}</p>
+          <Button variant="secondary" size="sm" className="mt-3" onClick={loadApplications}>
+            <RefreshCw className="h-3.5 w-3.5" />
+            Retry
+          </Button>
+        </Card>
+      ) : applications.length === 0 ? (
+        <EmptyState
+          title="No job applications yet"
+          description="Start tracking your job search by adding your first application."
+          action={
+            <Link to="/applications/new">
+              <Button>
+                <PlusCircle className="h-4 w-4" />
+                Add Your First Application
+              </Button>
+            </Link>
+          }
+        />
+      ) : filtered.length === 0 ? (
         <EmptyState
           title="No matching applications"
           description="Try clearing your search query or selecting a different status filter."
@@ -111,7 +179,7 @@ export default function ApplicationsPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h2 className="truncate text-base font-semibold text-slate-900">
-                      {app.position}
+                      {app.jobTitle}
                     </h2>
                     <p className="text-sm font-medium text-indigo-600">{app.company}</p>
                   </div>
@@ -121,12 +189,19 @@ export default function ApplicationsPage() {
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" />
-                    {app.location} ({app.jobType})
+                    {app.location || 'Unspecified'} ({app.jobType})
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5" />
-                    Applied: {app.appliedDate}
-                  </span>
+                  {app.appliedDate && (
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="h-3.5 w-3.5" />
+                      Applied: {formatDate(app.appliedDate)}
+                    </span>
+                  )}
+                  {app.deadline && (
+                    <span className="inline-flex items-center gap-1">
+                      Deadline: {formatDate(app.deadline)}
+                    </span>
+                  )}
                   {app.salary && <span className="font-medium text-slate-700">{app.salary}</span>}
                 </div>
 
@@ -136,19 +211,23 @@ export default function ApplicationsPage() {
               </div>
 
               <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                <a
-                  href={app.jobUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-indigo-600"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  Job Link
-                </a>
+                {app.jobUrl ? (
+                  <a
+                    href={app.jobUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-indigo-600"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Job Link
+                  </a>
+                ) : (
+                  <span className="text-xs text-slate-400">No link</span>
+                )}
 
                 <div className="flex items-center gap-2">
                   <Link to={`/applications/${app.id}/edit`}>
-                    <Button variant="ghost" size="sm">
+                    <Button variant="ghost" size="sm" disabled={deletingId === app.id}>
                       <Pencil className="h-3.5 w-3.5" />
                       Edit
                     </Button>
@@ -156,11 +235,12 @@ export default function ApplicationsPage() {
                   <Button
                     variant="ghost"
                     size="sm"
+                    disabled={deletingId === app.id}
                     className="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
-                    onClick={() => handleDeleteDemo(app.id, app.company)}
+                    onClick={() => handleDelete(app.id, app.company, app.jobTitle)}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    Delete
+                    {deletingId === app.id ? 'Deleting...' : 'Delete'}
                   </Button>
                 </div>
               </div>
