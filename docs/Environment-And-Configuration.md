@@ -1,7 +1,7 @@
-# 13 — Environment and Configuration
+# Environment and Configuration
 
-> **Implementation Status:** `Phase 1 — Base Templates & Tooling Verified`
-> Verified system tools: `Node.js v22.23.2`, `npm 12.0.2`, `Git 2.51.0.windows.2`. Created `.nvmrc`, `client/.env.example`, and `server/.env.example`.
+> **Implementation Status:** `Implemented & Verified`
+> Verified system tools: `Node.js v22.23.2` (`.nvmrc`), `npm 12.0.2`. Created `client/.env.example` and `server/.env.example`.
 
 ---
 
@@ -9,7 +9,7 @@
 
 - **Node.js:** `v22.23.2` (verified; pinned in root `.nvmrc`) & **npm:** `12.0.2` (verified)
 - **Git:** `2.51.0.windows.2` (verified)
-- **MongoDB:** MongoDB Atlas cluster (to be configured in Phase 4)
+- **MongoDB:** MongoDB Atlas cluster (`job_tracker` database, configured via `server/.env`)
 
 > **Isolation Model:** Frontend and backend dependencies are isolated in `client/node_modules/` and `server/node_modules/` with separate `package.json` and `package-lock.json` files. Node.js itself (`v22.23.2` in `.nvmrc`) and the npm global cache remain system-level. Use `npm ci` inside `client/` and `server/` for reproducible installation.
 

@@ -1,11 +1,11 @@
-# 05 — Project Folder Structure
+# Project Folder Structure
 
-> **Implementation Status:** `Phase 2 — Frontend Created`
-> `client/` has been initialized with Vite, React, Tailwind CSS, routing, layout, reusable UI components, and feature pages (`client/node_modules/` and `client/dist/` are excluded from Git). `server/src/` remains ready for Phase 3.
+> **Implementation Status:** `Implemented & Verified (Phases 1–10 Complete)`
+> Full MERN workspace (`client/`, `server/`, `docs/`, `images/`). Local secrets (`server/.env`), `node_modules/`, `client/dist/`, and private local notes are excluded via `.gitignore`.
 
 ---
 
-## 1. Current Workspace Tree (Actual — Phase 2)
+## 1. Current Workspace Tree (Actual)
 
 ```text
 Job Application Tracker Portal/
@@ -35,6 +35,8 @@ Job Application Tracker Portal/
 │   │   ├── App.jsx
 │   │   ├── index.css
 │   │   └── main.jsx
+│   ├── tests/
+│   │   └── services.test.js        # Service & CSRF interceptor unit tests (2/2 passing)
 │   ├── .env.example                # Safe frontend env template
 │   ├── index.html
 │   ├── package.json
@@ -56,7 +58,8 @@ Job Application Tracker Portal/
 │   │   ├── applications.test.js    # Application CRUD & ownership tests (3/3 passing)
 │   │   ├── auth.test.js            # Auth, JWT, cookie & CSRF tests (5/5 passing)
 │   │   ├── dashboard_filters.test.js # Dashboard stats & query filter/sort/pagination tests (2/2 passing)
-│   │   └── database.test.js        # Env & Mongoose schema tests (4/4 passing)
+│   │   ├── database.test.js        # Env, DB lifecycle & Mongoose schema tests (5/5 passing)
+│   │   └── edge_cases.test.js      # Boundary & edge-case tests (3/3 passing)
 │   ├── .env.example                # Safe backend env template
 │   ├── package.json
 │   └── package-lock.json           # Generated lockfile for npm ci

@@ -1,11 +1,11 @@
-# 02 — Project Requirements
+# Project Requirements
 
-> **Implementation Status:** `Phase 0 — Planned Requirements`
-> All functional and non-functional requirements listed below define the **planned** system behavior. None are implemented yet.
+> **Implementation Status:** `Implemented & Verified (Phases 1–10 Complete)`
+> Core functional and non-functional requirements below are implemented and verified, with specific scope notes where applicable.
 
 ---
 
-## 1. Functional Requirements (Planned)
+## 1. Functional Requirements
 
 ### 1.1 User Management & Authentication
 - **FR-01:** Users must be able to register a new account using name, email, and password.
@@ -21,8 +21,8 @@
 - **FR-09:** Authenticated users must be able to delete an application they own.
 
 ### 1.3 Search, Filtering & Sorting
-- **FR-10:** Users must be able to filter applications by status (e.g., `Applied`, `Interviewing`, `Offer`, `Rejected`, `Withdrawn`).
-- **FR-11:** Users must be able to filter applications by job type (e.g., `Full-Time`, `Part-Time`, `Internship`, `Contract`, `Remote`).
+- **FR-10:** Users can filter applications by status (`Applied`, `Under Review`, `Shortlisted`, `Interview`, `Offer`, `Rejected`).
+- **FR-11:** Applications store and display `jobType` (`Full-Time`, `Part-Time`, `Internship`, `Contract`, `Remote`); server-side query filtering is implemented for `status` and keyword `search` (`jobType` query filtering is not implemented).
 - **FR-12:** Users must be able to search applications by company name or job title/position.
 - **FR-13:** Users must be able to sort applications (e.g., newest first, oldest first, alphabetical).
 

@@ -1,21 +1,21 @@
-# 03 — Tech Stack and Dependencies
+# Tech Stack and Dependencies
 
-> **Implementation Status:** `Phase 3 — Frontend & Base Backend Dependencies Installed`
-> - **Verified System Tools:** `Node.js v22.23.2`, `npm 12.0.2`, `Git 2.51.0.windows.2`
-> - **Installed Frontend Packages (`client/package.json`):** Installed locally in `client/node_modules/` with `client/package-lock.json`.
-> - **Installed Backend Packages (`server/package.json`):** Core Express & security packages installed locally in `server/node_modules/` with `server/package-lock.json` (DB/auth packages deferred to Phases 4–5).
+> **Implementation Status:** `Implemented & Verified (Phases 1–10 Complete)`
+> - **Verified System Tools:** `Node.js v22.23.2` (`.nvmrc`), `npm 12.0.2`
+> - **Frontend (`client/package.json`):** Installed locally in `client/node_modules/` with `client/package-lock.json`.
+> - **Backend (`server/package.json`):** Installed locally in `server/node_modules/` with `server/package-lock.json`.
 
 ---
 
-## 1. Core Stack Overview (Planned)
+## 1. Core Stack Overview
 
-| Layer | Technology | Role (Planned) | Status |
+| Layer | Technology | Role | Status |
 | :--- | :--- | :--- | :--- |
-| **Frontend** | React.js + Vite + Tailwind CSS | Component-based SPA, fast build tooling, utility-first styling | Planned (Phase 2) |
-| **Backend** | Node.js + Express.js | RESTful API server, routing, and middleware pipeline | Planned (Phase 3) |
-| **Database** | MongoDB Atlas + Mongoose | Cloud document database and ODM schema/validation layer | Planned (Phase 4) |
-| **Authentication & Security** | JWT + `bcryptjs` + HTTP-only cookies | Stateless/cookie auth, hashing, CSRF, Helmet, CORS, rate limiting, validation | Planned (Phase 5) |
-| **Deployment** | Vercel + Render + MongoDB Atlas | Frontend hosting, backend API hosting, managed database | Planned (Phase 10) |
+| **Frontend** | React 19 + Vite 8 + Tailwind CSS 4 | Component-based SPA, fast build tooling, utility-first styling | Implemented |
+| **Backend** | Node.js 22 + Express 5 | RESTful API server, routing, and middleware pipeline | Implemented |
+| **Database** | MongoDB Atlas + Mongoose 9 | Cloud document database and ODM schema/validation layer | Implemented |
+| **Authentication & Security** | JWT + `bcryptjs` + HTTP-only cookies + CSRF | Cookie auth, hashing, Signed Double-Submit CSRF, Helmet, CORS, rate limiting, validation | Implemented |
+| **Deployment** | Vercel + Render + MongoDB Atlas | Frontend hosting, backend API hosting, managed database | Planned (Future Phase; Not Deployed) |
 
 ---
 
