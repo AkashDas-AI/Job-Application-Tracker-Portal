@@ -122,5 +122,17 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Completed live Chrome DevTools browser CRUD E2E verification (`register`, empty state, create, edit, reload persistence, delete) against MongoDB Atlas.
 - Documented retained `403 Forbidden` vs `404 Not Found` ownership response decision in `10_AUTHENTICATION_AND_SECURITY.md`.
 
+## [Phase 7 / v0.7.0] — 2026-12-02
+
+### Added
+- Implemented `GET /api/dashboard/stats` using MongoDB `$facet` aggregation (reconciled 6-status counts, UTC monthly activity, recent applications, upcoming deadlines).
+- Added validated server-side search, status filtering, allowlisted sorting (`newest`, `oldest`, `company_asc`, `company_desc`, `deadline_asc`, `deadline_desc` with null deadlines last), and pagination (`page`, `limit <= 50`) to `GET /api/applications`.
+- Added `server/tests/dashboard_filters.test.js` (`2/2` passing) and `client/src/features/dashboard/services/dashboardService.js`.
+
+### Changed
+- Replaced `MOCK_APPLICATIONS` in `DashboardPage.jsx` with live `/api/dashboard/stats` KPIs, 6-status summary, Recharts PieChart + BarChart, Recent Applications, and Upcoming Deadlines.
+- Connected `ApplicationsPage.jsx` to server-side debounced search, status filter, sort selector, and pagination controls.
+- Updated `PROJECT_DOCUMENTATION/{01,05,06,07,09,14,17,19,INDEX}.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

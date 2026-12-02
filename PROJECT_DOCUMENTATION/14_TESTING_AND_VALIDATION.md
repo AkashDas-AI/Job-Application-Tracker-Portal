@@ -17,8 +17,10 @@
 | Vite Dev Server Probe | Started `vite --port 5173 --host 127.0.0.1` and requested `/` | **Passed** (`HTTP 200`, title verified) | 2026-12-02 |
 | Live Browser DOM & Responsive Audit | Chrome DevTools MCP (`375px`, `768px`, `1440px`) | **Not Verified** (`DevToolsActivePort` unavailable; Chrome remote debugging not enabled) | 2026-12-02 |
 | Backend Dependency Install | `npm install` in `server/` | **Passed** (`server/package-lock.json` generated) | 2026-12-02 |
-| Backend Automated Suite | `npm test` (`node --test tests/*.test.js`) in `server/` | **Passed** (`19/19` tests: 7 Express + 5 Auth + 4 DB + 3 Application CRUD/ownership) | 2026-12-02 |
-| Frontend Build (Phase 6 CRUD UI) | `npm run build` (`vite build`) in `client/` | **Passed** (2886 modules transformed, 0 errors, 980ms) | 2026-12-02 |
+| Backend Automated Suite | `npm test` (`node --test tests/*.test.js`) in `server/` | **Passed** (`21/21` tests: 7 Express + 5 Auth + 4 DB + 3 CRUD + 2 Dashboard/Query) | 2026-12-02 |
+| Frontend Build (Phase 7 Dashboard & Filters) | `npm run build` (`vite build`) in `client/` | **Passed** (2887 modules transformed, 0 errors, 907ms) | 2026-12-02 |
+| Live Atlas Dashboard & Query Integration | `$facet` aggregation, `deadline_asc` sort, `search` + `status` + `pagination` (`job_tracker`) | **Passed** (isolated User A vs User B, temp records cleaned) | 2026-12-02 |
+| Live Browser Dashboard & Filters E2E | Chrome DevTools (`localhost:5173` → `localhost:5000`): empty state, 2 apps sync, Pie/Bar charts, sort, filter, search, reset | **Passed** (0 unexpected console/CORS/CSRF errors; temp data cleaned) | 2026-12-02 |
 | Live Atlas CRUD & Ownership Isolation | Create, persist, cross-user `403` isolation, update, delete (`200`/`404`), cleanup | **Passed** (verified against Atlas `job_tracker`, temp records cleaned) | 2026-12-02 |
 | Live Browser CRUD UI E2E | Chrome DevTools (`localhost:5173` → `localhost:5000`): empty state, create `201`, edit `200`, reload persistence, delete `200` | **Passed** (verified end-to-end against Atlas `job_tracker`; 0 unexpected console/CORS/CSRF errors; temp data cleaned) | 2026-12-02 |
 | Live Atlas Auth Integration | End-to-end `csrf-token`/`register`/`me`/`logout`/`login` against Atlas `job_tracker` | **Passed** (`bcrypt` hash verified, duplicate `409`, `HttpOnly` cookies, CSRF `403`, temp user cleaned) | 2026-12-02 |

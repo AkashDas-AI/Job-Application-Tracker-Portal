@@ -1,8 +1,8 @@
 # 07 — Backend Architecture
 
-> **Implementation Status:** `Phase 4 — Express + Mongoose Database Foundation Implemented`
-> - **Implemented:** Express 5 (`app.js`), DB-first startup & graceful `SIGINT`/`SIGTERM` shutdown (`server.js`), `config/{env,database}.js`, `models/{User,JobApplication}.js`, `helmet`, credentialed `cors`, `express-rate-limit`, `AppError`, `notFoundHandler`, `errorHandler`, `GET /api/health`, and `node:test` suites (`11/11` passing).
-> - **Planned (Phases 5–7):** Auth/JWT/Cookies/CSRF (`Phase 5`), Job Application CRUD (`Phase 6`), and Dashboard Analytics (`Phase 7`).
+> **Implementation Status:** `Phase 7 — Express + Mongoose + Auth + CRUD + Dashboard Analytics & Querying Implemented`
+> - **Implemented:** Express 5 (`app.js`), DB-first startup & graceful shutdown (`server.js`), `config/{env,database}.js`, `models/{User,JobApplication}.js`, `auth` (`bcryptjs`, `HS256` JWT in `HttpOnly` cookies, Signed Double-Submit CSRF), `applications` CRUD + server-side search/status/allowlisted sort/pagination, `dashboard` (`GET /api/dashboard/stats` MongoDB `$facet` aggregation), and `node:test` suites (`21/21` passing).
+> - **Planned (Phase 8+):** UI polishing, full Phase 9 test campaign, and deployment.
 
 ---
 

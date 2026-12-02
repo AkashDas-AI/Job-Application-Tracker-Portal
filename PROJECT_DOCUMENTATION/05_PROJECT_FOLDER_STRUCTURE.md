@@ -26,7 +26,9 @@ Job Application Tracker Portal/
 │   │   │   ├── auth/
 │   │   │   │   ├── pages/{LoginPage,RegisterPage}.jsx
 │   │   │   │   └── services/authService.js
-│   │   │   └── dashboard/pages/DashboardPage.jsx
+│   │   │   └── dashboard/
+│   │   │       ├── pages/DashboardPage.jsx
+│   │   │       └── services/dashboardService.js
 │   │   ├── pages/NotFoundPage.jsx
 │   │   ├── routes/{AppRoutes,GuestRoute,ProtectedRoute}.jsx
 │   │   ├── services/apiClient.js
@@ -41,10 +43,10 @@ Job Application Tracker Portal/
 ├── server/
 │   ├── src/
 │   │   ├── config/{database,env}.js
-│   │   ├── controllers/{authController,applicationController,healthController}.js
+│   │   ├── controllers/{applicationController,authController,dashboardController,healthController}.js
 │   │   ├── middleware/{authMiddleware,csrfMiddleware,errorMiddleware,rateLimiter,validateMiddleware}.js
 │   │   ├── models/{JobApplication,User}.js
-│   │   ├── routes/{applicationRoutes,authRoutes,healthRoutes,index}.js
+│   │   ├── routes/{applicationRoutes,authRoutes,dashboardRoutes,healthRoutes,index}.js
 │   │   ├── utils/{AppError,cookies,jwt,password}.js
 │   │   ├── validators/{applicationValidators,authValidators}.js
 │   │   ├── app.js
@@ -53,6 +55,7 @@ Job Application Tracker Portal/
 │   │   ├── app.test.js             # Express API & middleware tests (7/7 passing)
 │   │   ├── applications.test.js    # Application CRUD & ownership tests (3/3 passing)
 │   │   ├── auth.test.js            # Auth, JWT, cookie & CSRF tests (5/5 passing)
+│   │   ├── dashboard_filters.test.js # Dashboard stats & query filter/sort/pagination tests (2/2 passing)
 │   │   └── database.test.js        # Env & Mongoose schema tests (4/4 passing)
 │   ├── .env.example                # Safe backend env template
 │   ├── package.json

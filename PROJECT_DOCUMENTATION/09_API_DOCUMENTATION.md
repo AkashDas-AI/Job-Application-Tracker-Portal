@@ -1,8 +1,7 @@
 # 09 — API Documentation
 
-> **Implementation Status:** `Phase 6 — Health, Auth & Application CRUD Implemented; Dashboard Analytics Planned`
-> - **Implemented & Verified:** `GET /api/health`, `/api/auth/*`, and `/api/applications/*` (CRUD + ownership isolation)
-> - **Planned (Phase 7):** `GET /api/applications/stats` and server-side pagination/date filters
+> **Implementation Status:** `Phase 7 — Health, Auth, Application CRUD/Query & Dashboard Analytics Implemented`
+> - **Implemented & Verified:** `GET /api/health`, `/api/auth/*`, `/api/applications/*` (CRUD + search, status filter, allowlisted sort, pagination), and `GET /api/dashboard/stats` (`$facet` aggregation)
 
 ---
 
@@ -28,8 +27,8 @@
 | **Auth** | `POST` | `/api/auth/login` | No (CSRF) | Authenticate user & set HTTP-only cookie | **Implemented & Mock-Tested** |
 | **Auth** | `GET` | `/api/auth/me` | Yes (Cookie) | Get authenticated user profile | **Implemented & Mock-Tested** |
 | **Auth** | `POST` | `/api/auth/logout` | No (CSRF) | Clear HTTP-only auth cookie | **Implemented & Mock-Tested** |
-| **Applications** | `GET` | `/api/applications` | Yes (Cookie) | List authenticated user's applications (supports `search` & `status`) | **Implemented & Verified** |
-| **Applications** | `GET` | `/api/applications/stats` | Yes (Cookie) | Get aggregated application counts by status | Planned (Phase 7) |
+| **Dashboard** | `GET` | `/api/dashboard/stats` | Yes (Cookie) | Get `$facet` status counts, monthly UTC activity, recent apps, and upcoming deadlines | **Implemented & Verified** |
+| **Applications** | `GET` | `/api/applications` | Yes (Cookie) | List authenticated user's applications (`search`, `status`, `sort`, `page`, `limit`) | **Implemented & Verified** |
 | **Applications** | `GET` | `/api/applications/:id` | Yes (Cookie) | Get single application by ID (owner only) | **Implemented & Verified** |
 | **Applications** | `POST` | `/api/applications` | Yes (Cookie + CSRF) | Create a new job application | **Implemented & Verified** |
 | **Applications** | `PATCH` | `/api/applications/:id` | Yes (Cookie + CSRF) | Update an existing application (owner only) | **Implemented & Verified** |

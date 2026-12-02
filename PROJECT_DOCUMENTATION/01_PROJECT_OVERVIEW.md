@@ -89,8 +89,8 @@ This project solves these problems by providing a dedicated, authenticated, data
 | **Phase 3** | Backend Setup | Day 8–10 | Node.js + Express server, REST architecture, routes, controllers, middleware, validation | **Completed** |
 | **Phase 4** | MongoDB Connection | Day 11–12 | MongoDB Atlas config, Mongoose integration, `User` & `JobApplication` models, indexes | **Completed** |
 | **Phase 5** | Authentication | Day 13–16 | Registration, login, `bcryptjs`, JWT, HTTP-only cookies, CSRF, route protection | **Completed** |
-| **Phase 6** | Job Application CRUD | Day 17–21 | Create, read, update, delete, status management, search, ownership checks, integration | **Completed (Current)** |
-| **Phase 7** | Dashboard and Filters | Day 22–25 | Dashboard stats, Recharts visualizations, search, status/date filters, sorting, pagination | Planned |
+| **Phase 6** | Job Application CRUD | Day 17–21 | Create, read, update, delete, status management, search, ownership checks, integration | **Completed** |
+| **Phase 7** | Dashboard and Filters | Day 22–25 | Dashboard stats, Recharts visualizations, search, status/date filters, sorting, pagination | **Completed (Current)** |
 | **Phase 8** | UI Polishing | Day 26–28 | Responsive optimization, loading/empty/error states, toasts, accessibility | Planned |
 | **Phase 9** | Testing | Day 29–32 | Frontend, backend, API, auth, CRUD, integration, and security testing + bug fixes | Planned |
 | **Phase 10** | GitHub Upload | Final Phase | Code review, repo cleanup, final README, screenshots, archival & restoration verification | Planned |
