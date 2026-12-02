@@ -5,14 +5,14 @@
 
 ---
 
-## 1. Base URL & Conventions (Planned)
+## 1. Base URL & Conventions
 
-- **Local Base URL:** `http://localhost:5000/api` *(tentative)*
+- **Local Base URL:** `http://localhost:5000/api`
 - **Content-Type:** `application/json`
-- **Authentication Header (Protected Routes):** `Authorization: Bearer <jwt_token>`
+- **Authentication:** `HttpOnly` `access_token` JWT cookie (`withCredentials: true`) + Signed Double-Submit Cookie CSRF (`csrf_token` cookie + `X-CSRF-Token` header on mutating requests)
 
-### Standard Response Envelope (Planned)
-- **Success:** `{ "success": true, "data": ... }`
+### Standard Response Envelope
+- **Success:** `{ "success": true, ... }` (`user`, `application`, `applications` + `pagination`, or `stats` + `monthlyActivity` + `recentApplications` + `upcomingDeadlines`)
 - **Error:** `{ "success": false, "message": "...", "errors": [...] }`
 
 ---
@@ -36,24 +36,24 @@
 
 ---
 
-## 3. Authentication Endpoints (Planned)
+## 3. Authentication Endpoints
 
 ### 3.1 `POST /api/auth/register`
-- **Purpose:** Create a new user account.
-- **Auth:** Public.
-- **Request Body (Planned):** `{ "name": "Akash Das", "email": "akash@example.com", "password": "<password>" }`
-- **Expected Status Codes:** `201 Created`, `400 Bad Request` (validation error), `409 Conflict` (email already exists).
+- **Purpose:** Create a new user account and set `HttpOnly` `access_token` cookie.
+- **Auth:** Public + CSRF (`verifyCsrf`) + `authLimiter`.
+- **Request Body:** `{ "name": "Akash Das", "email": "akash@example.com", "password": "<password>" }`
+- **Status Codes:** `201 Created`, `400 Bad Request` (validation error), `403 Forbidden` (CSRF), `409 Conflict` (email already exists).
 
 ### 3.2 `POST /api/auth/login`
-- **Purpose:** Verify credentials and return a signed JWT.
-- **Auth:** Public.
-- **Request Body (Planned):** `{ "email": "akash@example.com", "password": "<password>" }`
-- **Expected Status Codes:** `200 OK`, `400 Bad Request`, `401 Unauthorized` (invalid credentials).
+- **Purpose:** Verify credentials and set `HttpOnly` `access_token` JWT cookie.
+- **Auth:** Public + CSRF (`verifyCsrf`) + `authLimiter`.
+- **Request Body:** `{ "email": "akash@example.com", "password": "<password>" }`
+- **Status Codes:** `200 OK`, `400 Bad Request`, `401 Unauthorized` (invalid credentials), `403 Forbidden` (CSRF).
 
 ### 3.3 `GET /api/auth/me`
-- **Purpose:** Return the authenticated user's profile (excluding password).
-- **Auth:** Bearer JWT required.
-- **Expected Status Codes:** `200 OK`, `401 Unauthorized`.
+- **Purpose:** Return the authenticated user's profile (excluding `passwordHash`).
+- **Auth:** `HttpOnly` `access_token` cookie (`protect`).
+- **Status Codes:** `200 OK`, `401 Unauthorized`.
 
 ---
 

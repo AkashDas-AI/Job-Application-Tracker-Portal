@@ -54,7 +54,7 @@ erDiagram
 | `_id` | `ObjectId` | Auto | Auto | Primary Key |
 | `name` | `String` | Yes | — | Trimmed, min `2` chars, max `100` chars |
 | `email` | `String` | Yes | — | Unique (`unique: true`), lowercase, trimmed, regex `/^\S+@\S+\.\S+$/` |
-| `passwordHash` | `String` | Yes | — | Min `6` chars, `select: false` *(hashing logic deferred to Phase 5)* |
+| `passwordHash` | `String` | Yes | — | Min `6` chars, hashed with `bcryptjs` (`12` rounds), `select: false` |
 | `createdAt` | `Date` | Auto | `Date.now` | Managed by Mongoose `timestamps: true` |
 | `updatedAt` | `Date` | Auto | `Date.now` | Managed by Mongoose `timestamps: true` |
 
