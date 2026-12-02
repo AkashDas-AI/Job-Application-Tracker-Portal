@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, UserPlus } from 'lucide-react';
+import { Briefcase, Eye, EyeOff, UserPlus } from 'lucide-react';
 import { toast } from 'react-toastify';
 import Card from '../../../components/ui/Card';
 import Input from '../../../components/ui/Input';
@@ -11,6 +11,7 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const { register } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -87,6 +88,7 @@ export default function RegisterPage() {
               id="register-name"
               label="Full name"
               type="text"
+              autoComplete="name"
               placeholder="Akash Das"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -97,26 +99,40 @@ export default function RegisterPage() {
               id="register-email"
               label="Email address"
               type="email"
+              autoComplete="email"
               placeholder="akash@example.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               error={errors.email}
               disabled={submitting}
             />
-            <Input
-              id="register-password"
-              label="Password"
-              type="password"
-              placeholder="Min 8 chars (letter + number)"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              error={errors.password}
-              disabled={submitting}
-            />
+            <div className="relative">
+              <Input
+                id="register-password"
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                placeholder="Min 8 chars (letter + number)"
+                className="pr-10"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                error={errors.password}
+                disabled={submitting}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2.5 top-[34px] flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-slate-400 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             <Input
               id="register-confirm"
               label="Confirm password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
               placeholder="Repeat password"
               value={form.confirmPassword}
               onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}

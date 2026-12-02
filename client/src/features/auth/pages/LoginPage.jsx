@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, LogIn } from 'lucide-react';
+import { Briefcase, Eye, EyeOff, LogIn } from 'lucide-react';
 import { toast } from 'react-toastify';
 import Card from '../../../components/ui/Card';
 import Input from '../../../components/ui/Input';
@@ -11,6 +11,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -74,22 +75,35 @@ export default function LoginPage() {
               id="login-email"
               label="Email address"
               type="email"
+              autoComplete="email"
               placeholder="akash@example.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               error={errors.email}
               disabled={submitting}
             />
-            <Input
-              id="login-password"
-              label="Password"
-              type="password"
-              placeholder="••••••••"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              error={errors.password}
-              disabled={submitting}
-            />
+            <div className="relative">
+              <Input
+                id="login-password"
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                placeholder="••••••••"
+                className="pr-10"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                error={errors.password}
+                disabled={submitting}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2.5 top-[34px] flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-slate-400 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
             <Button type="submit" className="w-full" size="lg" disabled={submitting}>
               <LogIn className="h-4 w-4" />
               {submitting ? 'Signing In...' : 'Sign In'}

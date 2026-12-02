@@ -193,8 +193,8 @@ export default function ApplicationFormPage() {
         </div>
       </div>
 
-      <Card padding="p-6">
-        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <Card padding="p-5 sm:p-6">
+        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
           {serverError && (
             <div
               role="alert"
@@ -204,118 +204,136 @@ export default function ApplicationFormPage() {
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-4">
+            <h2 className="border-b border-slate-100 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Role &amp; Company Details
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Input
+                id="company"
+                label="Company Name *"
+                placeholder="e.g., Northstar Systems"
+                value={form.company}
+                onChange={(e) => setForm({ ...form, company: e.target.value })}
+                error={errors.company}
+                disabled={submitting}
+              />
+              <Input
+                id="jobTitle"
+                label="Job Title *"
+                placeholder="e.g., Full Stack Developer"
+                value={form.jobTitle}
+                onChange={(e) => setForm({ ...form, jobTitle: e.target.value })}
+                error={errors.jobTitle}
+                disabled={submitting}
+              />
+              <Input
+                id="location"
+                label="Location"
+                placeholder="e.g., Bengaluru / Remote"
+                value={form.location}
+                onChange={(e) => setForm({ ...form, location: e.target.value })}
+                disabled={submitting}
+              />
+              <Input
+                id="jobType"
+                label="Job Type"
+                as="select"
+                value={form.jobType}
+                onChange={(e) => setForm({ ...form, jobType: e.target.value })}
+                disabled={submitting}
+              >
+                {JOB_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </Input>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="border-b border-slate-100 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Status, Compensation &amp; Dates
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Input
+                id="salary"
+                label="Salary / Compensation"
+                placeholder="e.g., 10 LPA"
+                value={form.salary}
+                onChange={(e) => setForm({ ...form, salary: e.target.value })}
+                disabled={submitting}
+              />
+              <Input
+                id="status"
+                label="Application Status"
+                as="select"
+                value={form.status}
+                onChange={(e) => setForm({ ...form, status: e.target.value })}
+                disabled={submitting}
+              >
+                {APPLICATION_STATUSES.map((status) => (
+                  <option key={status} value={status}>
+                    {status}
+                  </option>
+                ))}
+              </Input>
+              <Input
+                id="appliedDate"
+                label="Applied Date"
+                type="date"
+                value={form.appliedDate}
+                onChange={(e) => setForm({ ...form, appliedDate: e.target.value })}
+                disabled={submitting}
+              />
+              <Input
+                id="deadline"
+                label="Application Deadline"
+                type="date"
+                value={form.deadline}
+                onChange={(e) => setForm({ ...form, deadline: e.target.value })}
+                error={errors.deadline}
+                disabled={submitting}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="border-b border-slate-100 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Job Link &amp; Notes
+            </h2>
             <Input
-              id="company"
-              label="Company Name *"
-              placeholder="e.g., Northstar Systems"
-              value={form.company}
-              onChange={(e) => setForm({ ...form, company: e.target.value })}
-              error={errors.company}
+              id="jobUrl"
+              label="Job Link"
+              type="url"
+              placeholder="https://careers.example.com/job/123"
+              value={form.jobUrl}
+              onChange={(e) => setForm({ ...form, jobUrl: e.target.value })}
+              error={errors.jobUrl}
               disabled={submitting}
             />
+
             <Input
-              id="jobTitle"
-              label="Job Title *"
-              placeholder="e.g., Full Stack Developer"
-              value={form.jobTitle}
-              onChange={(e) => setForm({ ...form, jobTitle: e.target.value })}
-              error={errors.jobTitle}
-              disabled={submitting}
-            />
-            <Input
-              id="location"
-              label="Location"
-              placeholder="e.g., Bengaluru / Remote"
-              value={form.location}
-              onChange={(e) => setForm({ ...form, location: e.target.value })}
-              disabled={submitting}
-            />
-            <Input
-              id="jobType"
-              label="Job Type"
-              as="select"
-              value={form.jobType}
-              onChange={(e) => setForm({ ...form, jobType: e.target.value })}
-              disabled={submitting}
-            >
-              {JOB_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </Input>
-            <Input
-              id="salary"
-              label="Salary / Compensation"
-              placeholder="e.g., 10 LPA"
-              value={form.salary}
-              onChange={(e) => setForm({ ...form, salary: e.target.value })}
-              disabled={submitting}
-            />
-            <Input
-              id="status"
-              label="Application Status"
-              as="select"
-              value={form.status}
-              onChange={(e) => setForm({ ...form, status: e.target.value })}
-              disabled={submitting}
-            >
-              {APPLICATION_STATUSES.map((status) => (
-                <option key={status} value={status}>
-                  {status}
-                </option>
-              ))}
-            </Input>
-            <Input
-              id="appliedDate"
-              label="Applied Date"
-              type="date"
-              value={form.appliedDate}
-              onChange={(e) => setForm({ ...form, appliedDate: e.target.value })}
-              disabled={submitting}
-            />
-            <Input
-              id="deadline"
-              label="Application Deadline"
-              type="date"
-              value={form.deadline}
-              onChange={(e) => setForm({ ...form, deadline: e.target.value })}
-              error={errors.deadline}
+              id="notes"
+              label="Notes"
+              as="textarea"
+              rows={4}
+              placeholder="Interview rounds, referrals, or follow-up reminders..."
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
               disabled={submitting}
             />
           </div>
 
-          <Input
-            id="jobUrl"
-            label="Job Link"
-            type="url"
-            placeholder="https://careers.example.com/job/123"
-            value={form.jobUrl}
-            onChange={(e) => setForm({ ...form, jobUrl: e.target.value })}
-            error={errors.jobUrl}
-            disabled={submitting}
-          />
-
-          <Input
-            id="notes"
-            label="Notes"
-            as="textarea"
-            rows={4}
-            placeholder="Interview rounds, referrals, or follow-up reminders..."
-            value={form.notes}
-            onChange={(e) => setForm({ ...form, notes: e.target.value })}
-            disabled={submitting}
-          />
-
-          <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
-            <Link to="/applications">
-              <Button variant="secondary" disabled={submitting}>
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+            <Link to="/applications" className="w-full sm:w-auto">
+              <Button variant="secondary" className="w-full sm:w-auto" disabled={submitting}>
                 Cancel
               </Button>
             </Link>
-            <Button type="submit" disabled={submitting}>
-              <Save className="h-4 w-4" />
+            <Button type="submit" className="w-full sm:w-auto" disabled={submitting}>
+              <Save className="h-4 w-4" aria-hidden="true" />
               {submitting
                 ? 'Saving...'
                 : isEdit

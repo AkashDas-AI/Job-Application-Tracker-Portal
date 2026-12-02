@@ -174,11 +174,14 @@ export default function DashboardPage() {
 
       {/* Reconciled 6-Status Summary Strip */}
       <Card padding="p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {statusBreakdown.map((item) => (
-            <div key={item.name} className="flex items-center gap-2 text-xs">
+            <div
+              key={item.name}
+              className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-xs"
+            >
               <StatusBadge status={item.name} />
-              <span className="font-semibold text-slate-800">{item.value}</span>
+              <span className="font-semibold text-slate-900">{item.value}</span>
             </div>
           ))}
         </div>
@@ -201,7 +204,7 @@ export default function DashboardPage() {
         <>
           {/* Charts Row */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Card>
+            <Card className="min-w-0">
               <h2 className="text-base font-semibold text-slate-900">Applications by Status</h2>
               <p className="mb-4 text-xs text-slate-500">
                 Distribution across active and completed stages
@@ -237,7 +240,7 @@ export default function DashboardPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card className="min-w-0">
               <h2 className="text-base font-semibold text-slate-900">Monthly Activity</h2>
               <p className="mb-4 text-xs text-slate-500">
                 Applications submitted by month (UTC)
