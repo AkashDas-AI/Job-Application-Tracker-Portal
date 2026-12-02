@@ -67,7 +67,7 @@ erDiagram
 | `_id` | `ObjectId` | Auto | Auto | Primary Key |
 | `user` | `ObjectId` | Yes | — | Reference (`ref: 'User'`), indexed |
 | `company` | `String` | Yes | — | Trimmed, max `120` chars |
-| `jobTitle` | `String` | Yes | — | Trimmed, max `120` chars *(maps to frontend `position` in Phase 6)* |
+| `jobTitle` | `String` | Yes | — | Trimmed, max `120` chars *(canonical API & frontend field as of Phase 6)* |
 | `location` | `String` | No | `''` | Trimmed, max `120` chars |
 | `jobType` | `String` | No | `'Full-Time'` | Enum: `['Full-Time', 'Part-Time', 'Internship', 'Contract', 'Remote']` |
 | `salary` | `String` | No | `''` | Trimmed, max `60` chars |

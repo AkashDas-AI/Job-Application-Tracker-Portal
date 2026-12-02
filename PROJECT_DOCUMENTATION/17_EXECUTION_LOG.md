@@ -394,3 +394,34 @@
 
 ### Remaining Tasks
 - Await explicit authorization to begin **Phase 6 — Job Application CRUD**.
+
+---
+
+## Session 14 — Phase 6: Job Application CRUD
+
+- **Date & Time:** `2026-12-02 20:24 IST`
+- **Development Phase:** Phase 6 — Job Application CRUD
+- **Objective:** Implement authenticated, CSRF-protected, ownership-isolated `/api/applications` CRUD endpoints (`POST`, `GET` list & single, `PATCH`, `DELETE`), align canonical `jobTitle`/`deadline` fields, replace mock CRUD in `ApplicationsPage` & `ApplicationFormPage` with live API calls, and verify with automated & live Atlas tests.
+
+### Files Created
+- `server/src/validators/applicationValidators.js`
+- `server/src/controllers/applicationController.js`
+- `server/src/routes/applicationRoutes.js`
+- `server/tests/applications.test.js`
+- `client/src/features/applications/services/applicationService.js`
+
+### Files Modified
+- `server/src/routes/index.js`
+- `client/src/features/applications/pages/ApplicationsPage.jsx`
+- `client/src/features/applications/pages/ApplicationFormPage.jsx`
+- `PROJECT_DOCUMENTATION/{01,05,08,09,12,14,17,19,INDEX}.md`
+
+### Tests Performed & Actual Results
+- `cd server && npm test`: **Passed** (`19/19` tests across 4 suites; `3/3` new CRUD & ownership isolation tests).
+- Live Atlas CRUD & Ownership Integration (`job_tracker`): **Passed** (create, persist check, cross-user `403` on GET/PATCH/DELETE, owner update `200`, owner delete `200` + `404` verify, temp records cleaned).
+- `cd client && npm run build`: **Passed** (`2886` modules, `0` errors, `980ms`).
+- `cd server && npm audit --omit=dev`: **Passed** (`0` vulnerabilities); `npm audit`: `2 moderate` (`KI-01`).
+- Live Browser CRUD UI E2E: **Not Verified** via browser automation.
+
+### Remaining Tasks
+- Await explicit authorization to begin **Phase 7 — Dashboard and Filters**.

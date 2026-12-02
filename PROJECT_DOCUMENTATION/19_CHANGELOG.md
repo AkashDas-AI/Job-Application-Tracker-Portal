@@ -106,5 +106,15 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Verified live MongoDB Atlas end-to-end auth & CSRF integration and live Chrome DevTools browser auth E2E (`register`, `/me` reload restore, `logout`, `login`, `ProtectedRoute`/`GuestRoute`, zero `localStorage` tokens).
 - Updated `10_AUTHENTICATION_AND_SECURITY.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md`.
 
+## [Phase 6 / v0.6.0] — 2026-12-02
+
+### Added
+- Implemented `POST /api/applications`, `GET /api/applications`, `GET /api/applications/:id`, `PATCH /api/applications/:id`, and `DELETE /api/applications/:id` with `protect`, `verifyCsrf`, `express-validator`, mass-assignment whitelisting, and per-user ownership checks (`403`/`404`).
+- Added `server/tests/applications.test.js` (`3/3` passing) and `client/src/features/applications/services/applicationService.js`.
+
+### Changed
+- Connected `ApplicationsPage.jsx` and `ApplicationFormPage.jsx` to live backend CRUD APIs using canonical `jobTitle` and `deadline` fields with loading, error, empty, and delete-confirmation states.
+- Updated `PROJECT_DOCUMENTATION/{01,05,08,09,12,14,17,19,INDEX}.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

@@ -3,7 +3,7 @@
 **Project:** Job Application Tracker Portal  
 **Author:** Akash Das  
 **Stack:** MERN (MongoDB, Express.js, React.js, Node.js)  
-**Current Phase:** `Phase 5 — Authentication Completed`
+**Current Phase:** `Phase 6 — Job Application CRUD Completed`
 
 ---
 

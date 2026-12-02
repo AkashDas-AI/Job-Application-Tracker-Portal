@@ -1,9 +1,8 @@
 # 09 — API Documentation
 
-> **Implementation Status:** `Phase 5 — Health & Auth Endpoints Implemented; CRUD Planned`
-> - **Implemented & Verified:** `GET /api/health`
-> - **Implemented & Mock-Tested:** `GET /api/auth/csrf-token`, `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`
-> - **Planned (Phases 6–7):** `/api/applications/*`
+> **Implementation Status:** `Phase 6 — Health, Auth & Application CRUD Implemented; Dashboard Analytics Planned`
+> - **Implemented & Verified:** `GET /api/health`, `/api/auth/*`, and `/api/applications/*` (CRUD + ownership isolation)
+> - **Planned (Phase 7):** `GET /api/applications/stats` and server-side pagination/date filters
 
 ---
 
@@ -29,12 +28,12 @@
 | **Auth** | `POST` | `/api/auth/login` | No (CSRF) | Authenticate user & set HTTP-only cookie | **Implemented & Mock-Tested** |
 | **Auth** | `GET` | `/api/auth/me` | Yes (Cookie) | Get authenticated user profile | **Implemented & Mock-Tested** |
 | **Auth** | `POST` | `/api/auth/logout` | No (CSRF) | Clear HTTP-only auth cookie | **Implemented & Mock-Tested** |
-| **Applications** | `GET` | `/api/applications` | Yes | List user's applications (with search/filter/sort) | Planned |
-| **Applications** | `GET` | `/api/applications/stats` | Yes | Get aggregated application counts by status | Planned |
-| **Applications** | `GET` | `/api/applications/:id` | Yes | Get single application by ID (owner only) | Planned |
-| **Applications** | `POST` | `/api/applications` | Yes | Create a new job application | Planned |
-| **Applications** | `PUT` / `PATCH` | `/api/applications/:id` | Yes | Update an existing application (owner only) | Planned |
-| **Applications** | `DELETE` | `/api/applications/:id` | Yes | Delete an application (owner only) | Planned |
+| **Applications** | `GET` | `/api/applications` | Yes (Cookie) | List authenticated user's applications (supports `search` & `status`) | **Implemented & Verified** |
+| **Applications** | `GET` | `/api/applications/stats` | Yes (Cookie) | Get aggregated application counts by status | Planned (Phase 7) |
+| **Applications** | `GET` | `/api/applications/:id` | Yes (Cookie) | Get single application by ID (owner only) | **Implemented & Verified** |
+| **Applications** | `POST` | `/api/applications` | Yes (Cookie + CSRF) | Create a new job application | **Implemented & Verified** |
+| **Applications** | `PATCH` | `/api/applications/:id` | Yes (Cookie + CSRF) | Update an existing application (owner only) | **Implemented & Verified** |
+| **Applications** | `DELETE` | `/api/applications/:id` | Yes (Cookie + CSRF) | Delete an application (owner only) | **Implemented & Verified** |
 
 ---
 

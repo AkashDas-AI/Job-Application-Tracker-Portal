@@ -15,7 +15,9 @@
 | **Auth Middleware (`middleware/authMiddleware.js`)** | Verifies Bearer JWT and populates `req.user` | `jsonwebtoken`, `User` | Protected routes |
 | **Error Middleware (`middleware/errorMiddleware.js`)** | Normalizes operational and Mongoose errors into JSON | Express error signature | `server.js` |
 | **Auth Controller (`controllers/authController.js`)** | Handles registration, login, and `/me` profile | `User`, `jsonwebtoken`, `bcryptjs` | `authRoutes` |
-| **Application Controller (`controllers/applicationController.js`)** | Handles CRUD, search/filter/sort, and stats aggregation | `Application` | `applicationRoutes` |
+| **Application Controller (`controllers/applicationController.js`)** | **Implemented** — CRUD, ownership checks (`user === req.user._id`), mass-assignment whitelist | `JobApplication`, `AppError` | `applicationRoutes` |
+| **Application Validators (`validators/applicationValidators.js`)** | **Implemented** — `express-validator` rules + `isMongoId()` param validation | `express-validator`, `JobApplication` | `applicationRoutes` |
+| **Application Service (`client/src/features/applications/services/applicationService.js`)** | **Implemented** — Axios wrappers for `/api/applications` CRUD | `apiClient` (cookies + CSRF) | `ApplicationsPage`, `ApplicationFormPage` |
 
 ---
 
