@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import JobApplication from '../models/JobApplication.js';
 import AppError from '../utils/AppError.js';
 
@@ -84,6 +85,13 @@ export async function createApplication(req, res, next) {
   }
 }
 
+const SORT_MAP = {
+  newest: { createdAt: -1, _id: -1 },
+  oldest: { createdAt: 1, _id: 1 },
+  company_asc: { company: 1, _id: 1 },
+  company_desc: { company: -1, _id: -1 },
+};
+
 export async function getApplications(req, res, next) {
   try {
     const filter = { user: req.user._id };
@@ -95,16 +103,55 @@ export async function getApplications(req, res, next) {
     if (req.query.search && String(req.query.search).trim()) {
       const escaped = String(req.query.search)
         .trim()
+        .slice(0, 100)
         .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(escaped, 'i');
       filter.$or = [{ company: regex }, { jobTitle: regex }, { location: regex }];
     }
 
-    const applications = await JobApplication.find(filter).sort({ createdAt: -1 });
+    const page = Number(req.query.page) || 1;
+    const limit = Number(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+    const sortKey = String(req.query.sort || 'newest');
+
+    const totalResults = await JobApplication.countDocuments(filter);
+    const totalPages = totalResults === 0 ? 0 : Math.ceil(totalResults / limit);
+
+    let applications;
+    if (sortKey === 'deadline_asc' || sortKey === 'deadline_desc') {
+      const dir = sortKey === 'deadline_asc' ? 1 : -1;
+      const aggFilter = {
+        ...filter,
+        user: new mongoose.Types.ObjectId(req.user._id),
+      };
+      applications = await JobApplication.aggregate([
+        { $match: aggFilter },
+        {
+          $addFields: {
+            hasDeadline: { $cond: [{ $ne: ['$deadline', null] }, 0, 1] },
+          },
+        },
+        { $sort: { hasDeadline: 1, deadline: dir, _id: dir } },
+        { $skip: skip },
+        { $limit: limit },
+      ]);
+    } else {
+      const sortSpec = SORT_MAP[sortKey] || SORT_MAP.newest;
+      applications = await JobApplication.find(filter)
+        .sort(sortSpec)
+        .skip(skip)
+        .limit(limit);
+    }
 
     return res.status(200).json({
       success: true,
       count: applications.length,
+      pagination: {
+        page,
+        limit,
+        totalPages,
+        totalResults,
+      },
       applications: applications.map(formatApplication),
     });
   } catch (error) {

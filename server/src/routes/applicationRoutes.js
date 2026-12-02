@@ -12,6 +12,7 @@ import { validateRequest } from '../middleware/validateMiddleware.js';
 import {
   applicationIdParamValidation,
   createApplicationValidation,
+  listApplicationsQueryValidation,
   updateApplicationValidation,
 } from '../validators/applicationValidators.js';
 
@@ -19,7 +20,7 @@ const router = Router();
 
 router.use(protect);
 
-router.get('/', getApplications);
+router.get('/', listApplicationsQueryValidation, validateRequest, getApplications);
 router.post('/', verifyCsrf, createApplicationValidation, validateRequest, createApplication);
 router.get('/:id', applicationIdParamValidation, validateRequest, getApplicationById);
 router.patch(

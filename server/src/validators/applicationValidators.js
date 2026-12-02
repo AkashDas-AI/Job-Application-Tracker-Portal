@@ -1,5 +1,40 @@
-import { body, param } from 'express-validator';
+import { body, param, query } from 'express-validator';
 import { APPLICATION_STATUSES, JOB_TYPES } from '../models/JobApplication.js';
+
+export const ALLOWED_SORTS = [
+  'newest',
+  'oldest',
+  'company_asc',
+  'company_desc',
+  'deadline_asc',
+  'deadline_desc',
+];
+
+export const listApplicationsQueryValidation = [
+  query('status')
+    .optional()
+    .isIn(['All', ...APPLICATION_STATUSES])
+    .withMessage(`Status filter must be All or one of: ${APPLICATION_STATUSES.join(', ')}.`),
+  query('search')
+    .optional()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage('Search query cannot exceed 100 characters.'),
+  query('sort')
+    .optional()
+    .isIn(ALLOWED_SORTS)
+    .withMessage(`Sort must be one of: ${ALLOWED_SORTS.join(', ')}.`),
+  query('page')
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage('Page must be an integer >= 1.')
+    .toInt(),
+  query('limit')
+    .optional()
+    .isInt({ min: 1, max: 50 })
+    .withMessage('Limit must be an integer between 1 and 50.')
+    .toInt(),
+];
 
 export const applicationIdParamValidation = [
   param('id').isMongoId().withMessage('Invalid application ID format.'),
