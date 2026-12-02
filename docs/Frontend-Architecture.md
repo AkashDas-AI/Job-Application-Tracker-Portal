@@ -8,15 +8,15 @@
 
 ## 1. Implemented Routing (`client/src/routes/AppRoutes.jsx`)
 
-| Route | Component | Layout | Status |
+| Route | Component | Layout / Guard | Status |
 | :--- | :--- | :--- | :--- |
 | `/` | Redirect → `/dashboard` | — | Implemented |
-| `/login` | `LoginPage` | Standalone | Implemented (UI Preview) |
-| `/register` | `RegisterPage` | Standalone | Implemented (UI Preview) |
-| `/dashboard` | `DashboardPage` | `AppLayout` | Implemented (Demo Data) |
-| `/applications` | `ApplicationsPage` | `AppLayout` | Implemented (Demo Data) |
-| `/applications/new` | `ApplicationFormPage` | `AppLayout` | Implemented (UI Preview) |
-| `/applications/:id/edit` | `ApplicationFormPage` | `AppLayout` | Implemented (UI Preview) |
+| `/login` | `LoginPage` | `GuestRoute` | Implemented & Live-Verified |
+| `/register` | `RegisterPage` | `GuestRoute` | Implemented & Live-Verified |
+| `/dashboard` | `DashboardPage` | `ProtectedRoute` + `AppLayout` | Implemented (Live `/api/dashboard/stats`) |
+| `/applications` | `ApplicationsPage` | `ProtectedRoute` + `AppLayout` | Implemented (Live `/api/applications`) |
+| `/applications/new` | `ApplicationFormPage` | `ProtectedRoute` + `AppLayout` | Implemented & Live-Verified |
+| `/applications/:id/edit` | `ApplicationFormPage` | `ProtectedRoute` + `AppLayout` | Implemented & Live-Verified |
 | `*` | `NotFoundPage` | Standalone | Implemented |
 
 ---
@@ -25,13 +25,15 @@
 
 ```mermaid
 flowchart TD
-    Main["main.jsx"] --> App["App.jsx (BrowserRouter + ToastContainer)"]
+    Main["main.jsx"] --> App["App.jsx (BrowserRouter + AuthProvider + ToastContainer)"]
     App --> Routes["AppRoutes.jsx"]
-    Routes --> Login["LoginPage"]
-    Routes --> Register["RegisterPage"]
-    Routes --> Layout["AppLayout (Sidebar + Topbar + Outlet)"]
-    Layout --> Dash["DashboardPage (KPIs + Recharts BarChart)"]
-    Layout --> Apps["ApplicationsPage (Search + Filter + Cards)"]
+    Routes --> Guest["GuestRoute"]
+    Guest --> Login["LoginPage"]
+    Guest --> Register["RegisterPage"]
+    Routes --> Prot["ProtectedRoute"]
+    Prot --> Layout["AppLayout (Sidebar + Topbar + Outlet)"]
+    Layout --> Dash["DashboardPage (KPIs + Recharts PieChart/BarChart)"]
+    Layout --> Apps["ApplicationsPage (Search + Filter + Sort + Pagination)"]
     Layout --> Form["ApplicationFormPage (10-Field Form)"]
     Routes --> NotFound["NotFoundPage"]
 ```
@@ -50,5 +52,5 @@ flowchart TD
 
 ## 4. API Client & State Management
 
-- **`services/apiClient.js`:** Axios instance pointing to `VITE_API_URL` (`http://localhost:5000/api`) with `withCredentials: true` for future HTTP-only cookie auth.
-- **Current State:** Local React `useState` / `useMemo` with synthetic `MOCK_APPLICATIONS` in `constants/applications.js`. Global `AuthContext` and `ProtectedRoute` will be wired in **Phase 5**.
+- **`services/apiClient.js`:** Axios instance pointing to `VITE_API_URL` (`http://localhost:5000/api`) with `withCredentials: true` for HTTP-only cookie auth and an in-memory `X-CSRF-Token` request interceptor for mutating methods (`POST`, `PUT`, `PATCH`, `DELETE`).
+- **State Management:** Global `AuthContext` (`client/src/contexts/AuthContext.jsx`) hydrates session state from `GET /api/auth/me` and drives `ProtectedRoute` / `GuestRoute`, while `DashboardPage` and `ApplicationsPage` manage feature-level loading, error, filter, sort, and pagination state via `dashboardService` and `applicationService`.
