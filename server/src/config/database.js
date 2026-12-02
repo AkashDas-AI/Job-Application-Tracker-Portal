@@ -1,3 +1,4 @@
+import dns from 'node:dns';
 import mongoose from 'mongoose';
 import env from './env.js';
 
@@ -31,6 +32,12 @@ export async function connectDatabase(uri = env.mongoUri) {
 
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
+  }
+
+  // On Windows, Node's c-ares resolver may default to loopback [127.0.0.1] and fail SRV lookup
+  const dnsServers = dns.getServers();
+  if (uri.startsWith('mongodb+srv://') && dnsServers.every((s) => s === '127.0.0.1' || s === '::1')) {
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
   }
 
   registerConnectionListeners();
