@@ -4,11 +4,15 @@ dotenv.config();
 
 const ALLOWED_NODE_ENVS = ['development', 'test', 'production'];
 
+function isTestRunnerProcess() {
+  return process.execArgv.includes('--test') || process.argv.some((arg) => arg.endsWith('.test.js'));
+}
+
 /**
- * Validates Phase 3 environment variables and returns normalized config.
- * Throws a descriptive Error if any provided value is invalid.
+ * Validates Phase 3 & Phase 4 environment variables and returns normalized config.
+ * Throws a descriptive Error without exposing secret values.
  */
-export function validateEnv(rawEnv = process.env) {
+export function validateEnv(rawEnv = process.env, options = {}) {
   const errors = [];
 
   const nodeEnv = rawEnv.NODE_ENV || 'development';
@@ -40,6 +44,22 @@ export function validateEnv(rawEnv = process.env) {
     errors.push('CLIENT_URL must be a valid URL (e.g., http://localhost:5173).');
   }
 
+  const requireMongoUri =
+    options.requireMongoUri !== undefined
+      ? options.requireMongoUri
+      : nodeEnv !== 'test' && !isTestRunnerProcess();
+
+  const mongoUri = rawEnv.MONGO_URI?.trim() || '';
+  if (requireMongoUri && !mongoUri) {
+    errors.push('MONGO_URI is required to connect to MongoDB.');
+  } else if (
+    mongoUri &&
+    !mongoUri.startsWith('mongodb://') &&
+    !mongoUri.startsWith('mongodb+srv://')
+  ) {
+    errors.push('MONGO_URI must start with mongodb:// or mongodb+srv://.');
+  }
+
   if (errors.length > 0) {
     throw new Error(`Invalid environment configuration: ${errors.join(' ')}`);
   }
@@ -48,6 +68,7 @@ export function validateEnv(rawEnv = process.env) {
     port,
     nodeEnv,
     clientUrl,
+    mongoUri,
   };
 }
 
