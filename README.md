@@ -17,6 +17,33 @@
 ![Node Test Runner](https://img.shields.io/badge/Testing-node%3Atest-339933?style=flat&logo=nodedotjs&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
+## Table of Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+  - [Authentication](#authentication)
+  - [Dashboard and Responsive Interface](#dashboard-and-responsive-interface)
+  - [Application Management and Filtering](#application-management-and-filtering)
+  - [Database and API Verification](#database-and-api-verification)
+- [Technology Stack](#technology-stack)
+- [Architecture](#architecture)
+- [Data Flow](#data-flow)
+- [Project Structure](#project-structure)
+- [Local Installation and Setup](#local-installation-and-setup)
+- [Environment Variables](#environment-variables)
+  - [Frontend (`client/.env.example`)](#frontend-clientenvexample)
+  - [Backend (`server/.env.example`)](#backend-serverenvexample)
+- [API Overview](#api-overview)
+- [Database Design](#database-design)
+- [Security](#security)
+- [Testing and Validation](#testing-and-validation)
+- [Documentation](#documentation)
+- [Known Issues](#known-issues)
+- [Deployment Status](#deployment-status)
+- [License and Ownership](#license-and-ownership)
+
+---
+
 A full-stack MERN web application built to help job seekers organize, track, and analyze their job applications from initial submission through final outcome.
 
 Job seekers applying across multiple portals often lose track of application links, deadlines, compensation notes, and interview stages in scattered spreadsheets. The **Job Application Tracker Portal** provides an authenticated, database-backed workspace with per-user data isolation, server-side search and filtering, and live pipeline analytics for students, recent graduates, and active professionals.
