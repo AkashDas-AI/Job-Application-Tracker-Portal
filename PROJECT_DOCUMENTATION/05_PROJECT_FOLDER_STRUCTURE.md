@@ -35,14 +35,17 @@ Job Application Tracker Portal/
 │   └── vite.config.js
 ├── server/
 │   ├── src/
-│   │   ├── config/env.js
+│   │   ├── config/{database,env}.js
 │   │   ├── controllers/healthController.js
 │   │   ├── middleware/{errorMiddleware,rateLimiter}.js
+│   │   ├── models/{JobApplication,User}.js
 │   │   ├── routes/{healthRoutes,index}.js
 │   │   ├── utils/AppError.js
 │   │   ├── app.js
 │   │   └── server.js
-│   ├── tests/app.test.js           # Automated node:test suite (5/5 passing)
+│   ├── tests/
+│   │   ├── app.test.js             # Express API & middleware tests (7/7 passing)
+│   │   └── database.test.js        # Env & Mongoose schema tests (4/4 passing)
 │   ├── .env.example                # Safe backend env template
 │   ├── package.json
 │   └── package-lock.json           # Generated lockfile for npm ci

@@ -46,7 +46,7 @@
 | `express-rate-limit` | Protects API endpoints from excessive requests | `^8.7.5` |
 | `express-validator` | Request payload validation and sanitization | `^7.3.2` |
 | `nodemon` | Auto-restarts dev server on file changes | `^3.1.14` (devDependency) |
-| `mongoose` | MongoDB ODM for schemas, validation, relationships, and indexes | *Not yet installed (Phase 4)* |
+| `mongoose` | MongoDB ODM for schemas, validation, relationships, and indexes | `^9.13.1` |
 | `bcryptjs` | Password hashing and salt verification | *Not yet installed (Phase 5)* |
 | `jsonwebtoken` | Signing and verifying JSON Web Tokens (JWT) | *Not yet installed (Phase 5)* |
 | `cookie-parser` | Parses HTTP-only cookies on incoming requests | *Not yet installed (Phase 5)* |

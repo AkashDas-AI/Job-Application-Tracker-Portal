@@ -1,43 +1,46 @@
 # 08 — Database Design
 
-> **Implementation Status:** `Phase 0 — Planned Schema`
-> MongoDB is not connected yet and no Mongoose models have been created. All schemas, indexes, and sample documents below are **planned** for Phase 2.
+> **Implementation Status:** `Phase 4 — Mongoose Connection & Models Implemented (Live Atlas Connectivity Not Yet Verified)`
+> - **Implemented:** `server/src/config/database.js` (`connectDatabase`, `disconnectDatabase`, lifecycle events), `server/src/models/User.js`, and `server/src/models/JobApplication.js`, verified via automated `node:test` schema validation (`4/4` tests).
+> - **Not Verified:** Live MongoDB Atlas cluster connection (awaiting owner's `server/.env` configuration).
 
 ---
 
-## 1. Database Configuration (Planned)
+## 1. Database Configuration (`server/src/config/database.js`)
 
-- **Engine:** MongoDB (Local instance for development / MongoDB Atlas for production)
-- **ODM:** Mongoose
-- **Connection:** Configured via `MONGO_URI` environment variable in `server/config/db.js`.
+- **Engine:** MongoDB Atlas (via Mongoose `^9.13.1`)
+- **Connection:** Configured via `MONGO_URI` (`server/src/config/env.js`), required in `development` and `production` modes and optional in `test` mode.
+- **Lifecycle:** `server.js` connects to MongoDB *before* calling `app.listen()` and closes both the HTTP server and Mongoose connection gracefully on `SIGINT` / `SIGTERM`.
+- **Security:** Connection URIs and credentials are never logged or returned in API errors.
 
 ---
 
-## 2. Entity-Relationship Diagram (Planned)
+## 2. Entity-Relationship Diagram
 
 ```mermaid
 erDiagram
-    USER ||--o{ APPLICATION : "owns"
+    USER ||--o{ JOB_APPLICATION : "owns"
     USER {
         ObjectId _id PK
         String name
         String email UK
-        String password
+        String passwordHash
         Date createdAt
         Date updatedAt
     }
-    APPLICATION {
+    JOB_APPLICATION {
         ObjectId _id PK
-        ObjectId userId FK
+        ObjectId user FK
         String company
-        String position
-        String status
-        String jobType
+        String jobTitle
         String location
+        String jobType
         String salary
         String jobUrl
         Date appliedDate
+        Date deadline
         String notes
+        String status
         Date createdAt
         Date updatedAt
     }
@@ -45,76 +48,48 @@ erDiagram
 
 ---
 
-## 3. Collection: `users` (Planned)
+## 3. Collection: `users` (`User` Model — Implemented)
 
 | Field | Type | Required | Default | Validation / Constraints |
 | :--- | :--- | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Auto | Auto | Primary Key |
-| `name` | `String` | Yes | — | Trimmed, min 2 chars, max 100 chars |
-| `email` | `String` | Yes | — | Unique, lowercase, trimmed, valid email regex |
-| `password` | `String` | Yes | — | Min 6 chars; hashed with `bcryptjs` before save; `select: false` |
+| `name` | `String` | Yes | — | Trimmed, min `2` chars, max `100` chars |
+| `email` | `String` | Yes | — | Unique (`unique: true`), lowercase, trimmed, regex `/^\S+@\S+\.\S+$/` |
+| `passwordHash` | `String` | Yes | — | Min `6` chars, `select: false` *(hashing logic deferred to Phase 5)* |
 | `createdAt` | `Date` | Auto | `Date.now` | Managed by Mongoose `timestamps: true` |
 | `updatedAt` | `Date` | Auto | `Date.now` | Managed by Mongoose `timestamps: true` |
 
-### Planned Indexes (`users`)
-- `{ email: 1 }` — Unique index to prevent duplicate accounts.
-
 ---
 
-## 4. Collection: `applications` (Planned)
+## 4. Collection: `jobapplications` (`JobApplication` Model — Implemented)
 
 | Field | Type | Required | Default | Validation / Constraints |
 | :--- | :--- | :--- | :--- | :--- |
 | `_id` | `ObjectId` | Auto | Auto | Primary Key |
-| `userId` | `ObjectId` | Yes | — | Reference (`ref: 'User'`), indexed |
-| `company` | `String` | Yes | — | Trimmed, max 120 chars |
-| `position` | `String` | Yes | — | Trimmed, max 120 chars |
-| `status` | `String` | Yes | `'Applied'` | Enum: `['Applied', 'Under Review', 'Shortlisted', 'Interview', 'Offer', 'Rejected']` |
+| `user` | `ObjectId` | Yes | — | Reference (`ref: 'User'`), indexed |
+| `company` | `String` | Yes | — | Trimmed, max `120` chars |
+| `jobTitle` | `String` | Yes | — | Trimmed, max `120` chars *(maps to frontend `position` in Phase 6)* |
+| `location` | `String` | No | `''` | Trimmed, max `120` chars |
 | `jobType` | `String` | No | `'Full-Time'` | Enum: `['Full-Time', 'Part-Time', 'Internship', 'Contract', 'Remote']` |
-| `location` | `String` | No | `''` | Trimmed, max 120 chars |
-| `salary` | `String` | No | `''` | Trimmed, max 60 chars (e.g., `"12 LPA"` or `"$95,000"`) |
-| `jobUrl` | `String` | No | `''` | Trimmed, valid URL format when provided |
+| `salary` | `String` | No | `''` | Trimmed, max `60` chars |
+| `jobUrl` | `String` | No | `''` | Trimmed; validated as `http://` or `https://` URL when non-empty |
 | `appliedDate` | `Date` | No | `Date.now` | Valid date |
-| `applicationDeadline` | `Date` | No | `null` | Optional deadline date |
-| `notes` | `String` | No | `''` | Max 2000 chars |
+| `deadline` | `Date` | No | `null` | Validated `deadline >= appliedDate` when both are provided |
+| `notes` | `String` | No | `''` | Trimmed, max `2000` chars |
+| `status` | `String` | Yes | `'Applied'` | Enum: `['Applied', 'Under Review', 'Shortlisted', 'Interview', 'Offer', 'Rejected']` |
 | `createdAt` | `Date` | Auto | `Date.now` | Managed by Mongoose `timestamps: true` |
 | `updatedAt` | `Date` | Auto | `Date.now` | Managed by Mongoose `timestamps: true` |
 
-### Planned Indexes (`applications`)
-- `{ userId: 1, createdAt: -1 }` — Fast retrieval of a user's applications sorted by newest.
-- `{ userId: 1, status: 1 }` — Fast filtering by status and dashboard aggregation.
+### Indexes (`JobApplication`)
+- `{ user: 1, createdAt: -1 }` — Fast retrieval of a user's applications sorted by newest.
+- `{ user: 1, status: 1 }` — Fast filtering by status and dashboard aggregation.
 
 ---
 
-## 5. Sample Documents (Planned)
+## 5. Manual MongoDB Atlas Setup Guide (For Project Owner)
 
-### Sample `User` Document
-```json
-{
-  "_id": "65f1a2b3c4d5e6f7a8b9c0d1",
-  "name": "Akash Das",
-  "email": "akash@example.com",
-  "password": "$2a$10$hashedPasswordPlaceholderDoNotUseRealHashes",
-  "createdAt": "2026-12-02T00:00:00.000Z",
-  "updatedAt": "2026-12-02T00:00:00.000Z"
-}
-```
-
-### Sample `Application` Document
-```json
-{
-  "_id": "65f1a2b3c4d5e6f7a8b9c0d2",
-  "userId": "65f1a2b3c4d5e6f7a8b9c0d1",
-  "company": "Acme Corp",
-  "position": "Full Stack Developer Intern",
-  "status": "Interviewing",
-  "jobType": "Internship",
-  "location": "Bengaluru, India",
-  "salary": "40,000 INR/month",
-  "jobUrl": "https://careers.acme.example/jobs/123",
-  "appliedDate": "2026-12-01T00:00:00.000Z",
-  "notes": "Completed OA; technical round scheduled next week.",
-  "createdAt": "2026-12-01T10:30:00.000Z",
-  "updatedAt": "2026-12-02T09:15:00.000Z"
-}
-```
+1. Sign in to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) and create/select a project (e.g., `Job-Application-Tracker-Portal`).
+2. Deploy an **M0 Free** cluster in your preferred region.
+3. Under **Database Access**, create a dedicated database user with **Read and write to any database** (or scoped to `job_tracker`) and store the password securely.
+4. Under **Network Access**, add your **current development IP address** (avoid `0.0.0.0/0` in production; note that home/mobile IPs may change and require updating in dev).
+5. Under **Database → Connect → Drivers**, copy the `mongodb+srv://` URI, create `server/.env` from `server/.env.example`, and set `MONGO_URI` with your database name (e.g., `/job_tracker`).

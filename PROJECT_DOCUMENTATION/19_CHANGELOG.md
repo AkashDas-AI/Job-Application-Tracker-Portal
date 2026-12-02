@@ -71,5 +71,15 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Rate-limiter `429` and environment validation tests in `server/tests/app.test.js` (`7/7` passing).
 - Documented `nodemon > minimatch` dev-only advisory (`KI-01`) in `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md` and `npm run dev`/`npm start` verification in `14_TESTING_AND_VALIDATION.md`.
 
+## [Phase 4 / v0.4.0] — 2026-12-02
+
+### Added
+- Installed `mongoose@^9.13.1` locally in `server/`.
+- Implemented `server/src/config/database.js` (`connectDatabase`, `disconnectDatabase`), `server/src/models/User.js`, `server/src/models/JobApplication.js`, and `server/tests/database.test.js`.
+- Added `MONGO_URI` validation in `env.js` and DB-first startup + `SIGINT`/`SIGTERM` graceful shutdown in `server.js`.
+
+### Modified
+- Updated `server/.env.example`, `server/tests/app.test.js`, and `PROJECT_DOCUMENTATION/{01,03,05,07,08,14,17,19,INDEX}.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

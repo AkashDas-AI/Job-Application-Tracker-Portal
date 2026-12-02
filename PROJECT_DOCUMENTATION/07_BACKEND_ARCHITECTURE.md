@@ -1,8 +1,8 @@
 # 07 — Backend Architecture
 
-> **Implementation Status:** `Phase 3 — Express Foundation Implemented`
-> - **Implemented:** Express 5 (`app.js` separated from `server.js`), `config/env.js` (`dotenv`), `helmet`, credentialed `cors` (dynamic origin check against `CLIENT_URL`), `express.json({ limit: '10kb' })`, `express-rate-limit`, `AppError`, `notFoundHandler`, centralized `errorHandler`, `GET /api/health`, and `node:test` integration tests (`tests/app.test.js`).
-> - **Planned (Phases 4–7):** MongoDB/Mongoose connection (`Phase 4`), Auth/JWT/Cookies/CSRF (`Phase 5`), Job Application CRUD (`Phase 6`), and Dashboard Analytics (`Phase 7`).
+> **Implementation Status:** `Phase 4 — Express + Mongoose Database Foundation Implemented`
+> - **Implemented:** Express 5 (`app.js`), DB-first startup & graceful `SIGINT`/`SIGTERM` shutdown (`server.js`), `config/{env,database}.js`, `models/{User,JobApplication}.js`, `helmet`, credentialed `cors`, `express-rate-limit`, `AppError`, `notFoundHandler`, `errorHandler`, `GET /api/health`, and `node:test` suites (`11/11` passing).
+> - **Planned (Phases 5–7):** Auth/JWT/Cookies/CSRF (`Phase 5`), Job Application CRUD (`Phase 6`), and Dashboard Analytics (`Phase 7`).
 
 ---
 

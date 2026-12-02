@@ -279,3 +279,36 @@
 
 ### Remaining Tasks
 - Await explicit authorization to begin **Phase 4 — MongoDB Connection**.
+
+---
+
+## Session 10 — Phase 4: MongoDB Connection & Mongoose Models
+
+- **Date & Time:** `2026-12-02 10:11 IST`
+- **Development Phase:** Phase 4 — MongoDB Connection
+- **Objective:** Install `mongoose` locally in `server/`, implement `database.js` connection lifecycle and DB-first `server.js` startup with graceful shutdown, define `User` and `JobApplication` schemas with validation and indexes, and add automated schema/config tests.
+
+### Dependencies Installed (`server/`)
+- `mongoose@^9.13.1` (added 18 packages; `server/package-lock.json` updated).
+
+### Files Created
+- `server/src/config/database.js`
+- `server/src/models/User.js`
+- `server/src/models/JobApplication.js`
+- `server/tests/database.test.js`
+
+### Files Modified
+- `server/package.json`, `server/package-lock.json`, `server/.env.example`
+- `server/src/config/env.js` (added `MONGO_URI` validation for dev/prod; optional in test)
+- `server/src/server.js` (DB-first startup and `SIGINT`/`SIGTERM` graceful shutdown)
+- `server/tests/app.test.js` (updated `validateEnv` assertion for `mongoUri`)
+- `PROJECT_DOCUMENTATION/{01,03,05,07,08,14,17,19,INDEX}.md`
+
+### Tests Performed & Actual Results
+- `npm test` (`node --test tests/*.test.js`): **Passed** (`11/11` tests, 0 deprecation warnings).
+- Missing/invalid/unreachable `MONGO_URI` startup checks: **Passed** (exited cleanly before binding port, no credentials logged).
+- Live MongoDB Atlas connectivity: **Not Verified** (`server/.env` not yet configured with owner's Atlas URI).
+- `npm audit --omit=dev`: `0` vulnerabilities; `npm audit` (full): `2 moderate` (`KI-01` via dev-only `nodemon`).
+
+### Remaining Tasks
+- Await owner's Atlas `server/.env` setup (optional live test) and explicit authorization to begin **Phase 5 — Authentication**.
