@@ -123,6 +123,7 @@ describe('Phase 3 Express Backend Foundation', () => {
       port: 5050,
       nodeEnv: 'development',
       clientUrl: 'http://localhost:5173',
+      mongoUri: '',
     });
   });
 });
