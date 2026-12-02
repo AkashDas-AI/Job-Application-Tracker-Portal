@@ -152,3 +152,14 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Executed live MongoDB Atlas two-user isolation, `$facet` stats, and query/CRUD integration tests (`job_tracker`).
 - Executed live Chrome E2E verification across User Journeys 1–6 and responsive checks (`375px`, `768px`, `1440px`).
 - Verified `client/` production build (`vite build`) and dependency audits (`0` production vulnerabilities in both `client/` and `server/`).
+
+## [Phase 9 / v0.9.1] — 2026-12-02
+
+### Added
+- Expanded `server/tests/auth.test.js` (`26/26` total backend tests) for HTTP expired/malformed/wrong-signature JWTs, post-logout `/api/auth/me` `401`, and missing CSRF header or cookie `403`.
+- Expanded `server/tests/database.test.js` for `connectDatabase` credential-safe failure handling and `disconnectDatabase` idempotency.
+- Added `client/tests/services.test.js` (`2/2` passing via `node --test`) for `apiClient` in-memory CSRF caching/clearing and `applicationService`/`authService` error propagation.
+
+### Verified
+- Verified 7-step Deadline Workflow E2E in Chrome (`2026-12-28` → `2026-12-20` → `Offer` exclusion), confirming the earlier `fill_form` date-input issue was automation interaction rather than an application defect.
+- Verified data persistence across a live server process stop/restart against MongoDB Atlas (`job_tracker`).

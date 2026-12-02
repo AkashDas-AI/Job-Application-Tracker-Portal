@@ -29,10 +29,13 @@
 | Missing / Invalid / Unreachable `MONGO_URI` Startup | `node src/server.js` with missing, `http://bad`, and `127.0.0.1:27099` URIs | **Passed** (exited cleanly before binding port; no credentials logged) | 2026-12-02 |
 | Live MongoDB Atlas Connectivity | Atlas `JobTrackerCluster` (`M0 Free`, `job_tracker`), `User` `email_1` (`11000`), `JobApplication` indexes/ref, `npm start` + `/api/health` | **Passed** (`200 OK`, `email_1` unique enforced, `11000` verified, temp docs cleaned) | 2026-12-02 |
 | Backend Dependency Audit | `npm audit --omit=dev` & `npm audit` in `server/` | **Prod:** `0` vulnerabilities; **Dev:** `2 moderate` (`minimatch@10.2.6` via `nodemon@3.1.14`, deferred) | 2026-12-02 |
-| Phase 9 Expanded Backend Suite & Coverage | `node --test --experimental-test-coverage tests/*.test.js` in `server/` (`edge_cases.test.js` added) | **Passed** (`24/24` tests across `6` suites; `96.25%` lines, `85.80%` branches, `97.40%` funcs) | 2026-12-02 |
+| Phase 9 Expanded Backend Suite & Coverage | `npm test` (`node --test tests/*.test.js`) in `server/` (`edge_cases.test.js` + auth/CSRF/DB lifecycle additions) | **Passed** (`26/26` tests across `6` suites; covers expired/malformed/bad-sig JWT, missing CSRF header/cookie, post-logout `401`, DB failure/disconnect) | 2026-12-02 |
+| Phase 9 Frontend Service & CSRF Unit Tests | `node --test tests/*.test.js` in `client/` (mocked Axios adapter) | **Passed** (`2/2` tests: `apiClient` CSRF memory cache & logout clear, `applicationService`/`authService` unwrap & error propagation) | 2026-12-02 |
+| Phase 9 Deadline Workflow Chrome E2E | Live Chrome (`localhost:5173` → `localhost:5000`): create with deadline, reload, dashboard upcoming, edit deadline, `Offer` exclusion, cleanup | **Passed** (`8/8` steps; confirmed prior `fill_form` issue was Chrome spinbutton automation, not an app defect) | 2026-12-02 |
+| Phase 9 Server Restart Persistence Check | Subprocess `server.js` (`PORT=5099`) create → stop → restart → login & verify `GET /api/applications` | **Passed** (`persistedCount: 1` across restart against Atlas `job_tracker`; temp users/apps cleaned) | 2026-12-02 |
 | Phase 9 Live Atlas Integration Suite | Two-user registration/isolation (`403`), `$facet` stats, `C++` search, `deadline_asc`, CRUD, cleanup (`job_tracker`) | **Passed** (`2` isolated users, `4` apps tested, temp records cleaned) | 2026-12-02 |
-| Phase 9 Chrome E2E Journeys (1–6) & Responsive | Live Chrome (`localhost:5173` → `localhost:5000`): register, CRUD, reload, dashboard sync, search/filter/sort/reset, logout/re-login, form validation, 404, `375/768/1440` overflow | **Passed** (`6/6` journeys + `3` viewports, `0` 5xx errors, temp data cleaned) | 2026-12-02 |
-| Phase 9 Frontend Build & Audit | `npm run build` & `npm audit` in `client/` | **Passed** (`2887` modules, `0` errors, `1.00s`; `0` vulnerabilities) | 2026-12-02 |
+| Phase 9 Chrome E2E Journeys (1–6) & Targeted Responsive | Live Chrome (`localhost:5173` → `localhost:5000`): Journeys 1–6 + targeted responsive checks on `/dashboard` & `/applications` (`375/768/1440`) | **Passed** (`6/6` journeys + `3` viewports, `0` 5xx errors; complements Phase 8's full 21-cell matrix) | 2026-12-02 |
+| Phase 9 Frontend Build & Audit | `npm run build` & `npm audit` in `client/` | **Passed** (`2887` modules, `0` errors, `1.14s`; `0` vulnerabilities) | 2026-12-02 |
 
 ---
 
@@ -49,6 +52,8 @@
 
 ---
 
-## 3. Known Failures & Bug Fixes
+## 3. Known Limitations & Notes
 
-*None recorded yet — application development has not started.*
+- **Frontend JSX Component Unit Runner:** No `jsdom` or `@testing-library/react` runner is installed in `client/package.json`. Service-level and CSRF interceptor logic is covered by `client/tests/services.test.js` (`node --test`), while React UI, routing guards, and form validation are verified via Chrome E2E and `vite build`.
+- **Server Graceful Shutdown (`SIGINT`/`SIGTERM`):** `SIGINT`/`SIGTERM` handlers in `server/src/server.js` close the HTTP server and call `disconnectDatabase()`; on Windows, `SIGTERM` process termination is enforced via `child.kill('SIGTERM')`, and `disconnectDatabase()` idempotency + Atlas persistence across process restarts were directly verified.
+- **Deferred Dev-Only Advisory (`KI-01`):** `nodemon@3.1.14` → `minimatch@10.2.6` (`2 moderate`, dev-only; `npm audit --omit=dev` reports `0` vulnerabilities).

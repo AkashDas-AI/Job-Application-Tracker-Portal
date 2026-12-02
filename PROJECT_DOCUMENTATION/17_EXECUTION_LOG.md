@@ -536,6 +536,32 @@
 
 ---
 
+## Session 20 — Phase 9: Final Evidence Verification
+
+- **Date & Time:** `2026-12-02 22:36 IST`
+- **Development Phase:** Phase 9 — Testing (Final Evidence Verification)
+- **Objective:** Close remaining authentication, CSRF, database lifecycle, frontend service-level, deadline workflow, and server restart persistence evidence gaps without beginning Phase 10 or amending prior Phase 9 commits.
+
+### Files Created & Modified
+- `server/tests/auth.test.js` (added HTTP `/api/auth/me` tests for expired, malformed, and invalid-signature JWTs, post-logout `/api/auth/me` `401`, and missing CSRF header or missing CSRF cookie `403`)
+- `server/tests/database.test.js` (added `connectDatabase` credential-safe failure handling and `disconnectDatabase` idempotency test)
+- `client/src/services/apiClient.js`, `client/src/features/applications/services/applicationService.js`, `client/src/features/auth/services/authService.js` (Node ESM compatibility for `import.meta.env?.VITE_API_URL` and `.js` extensions)
+- `client/tests/services.test.js` (added `2` Node unit tests for `apiClient` CSRF cache/clear and `applicationService`/`authService` error propagation)
+- `PROJECT_DOCUMENTATION/{14_TESTING_AND_VALIDATION,17_EXECUTION_LOG,19_CHANGELOG}.md`
+
+### Tests Performed & Actual Results
+- **`cd server && npm test`:** **Passed** (`26/26` tests across `6` suites, `0` failed, `0` skipped).
+- **`cd client && node --test tests/*.test.js`:** **Passed** (`2/2` tests, `0` failed, `0` skipped).
+- **`cd client && npm run build`:** **Passed** (`2887` modules, `0` errors, `1.14s`).
+- **Live Chrome Deadline Workflow (`http://localhost:5173` → `http://localhost:5000`):** **Passed** (`8/8` steps: create with deadline `2026-12-28`, reload persistence, dashboard Upcoming Deadlines display, edit to `2026-12-20`, dashboard update, status change to `Offer` excluding from Upcoming Deadlines, cleanup + logout). Confirmed the earlier Journey 3 observation was Chrome `fill_form` spinbutton automation rather than an application defect.
+- **Server Restart Persistence Check (`PORT=5099`):** **Passed** (`SERVER_RESTART_PERSISTENCE_PASS { persistedCount: 1 }`; temp users/apps cleaned from Atlas).
+- **Dependency Audits:** `client/` (`0` vulnerabilities); `server/` (`npm audit --omit=dev`: `0` vulnerabilities; full `npm audit`: `2 moderate` via dev-only `nodemon`, `KI-01` preserved).
+
+### Remaining Tasks
+- Wait for Akash Das to review the supplementary report and formally accept Phase 9. Phase 10 remains unauthorized.
+
+---
+
 ## Session 18 — Phase 8: Final 21-Cell Responsive Coverage Verification
 
 - **Date & Time:** `2026-12-02 21:33 IST`
@@ -594,3 +620,29 @@
 
 ### Remaining Tasks
 - Await explicit authorization to begin **Phase 10 — Deployment / GitHub Upload**.
+
+---
+
+## Session 20 — Phase 9: Final Evidence Verification
+
+- **Date & Time:** `2026-12-02 22:36 IST`
+- **Development Phase:** Phase 9 — Testing (Final Evidence Verification)
+- **Objective:** Close remaining authentication, CSRF, database lifecycle, frontend service-level, deadline workflow, and server restart persistence evidence gaps without beginning Phase 10 or amending prior Phase 9 commits.
+
+### Files Created & Modified
+- `server/tests/auth.test.js` (added HTTP `/api/auth/me` tests for expired, malformed, and invalid-signature JWTs, post-logout `/api/auth/me` `401`, and missing CSRF header or missing CSRF cookie `403`)
+- `server/tests/database.test.js` (added `connectDatabase` credential-safe failure handling and `disconnectDatabase` idempotency test)
+- `client/src/services/apiClient.js`, `client/src/features/applications/services/applicationService.js`, `client/src/features/auth/services/authService.js` (Node ESM compatibility for `import.meta.env?.VITE_API_URL` and `.js` extensions)
+- `client/tests/services.test.js` (added `2` Node unit tests for `apiClient` CSRF cache/clear and `applicationService`/`authService` error propagation)
+- `PROJECT_DOCUMENTATION/{14_TESTING_AND_VALIDATION,17_EXECUTION_LOG,19_CHANGELOG}.md`
+
+### Tests Performed & Actual Results
+- **`cd server && npm test`:** **Passed** (`26/26` tests across `6` suites, `0` failed, `0` skipped).
+- **`cd client && node --test tests/*.test.js`:** **Passed** (`2/2` tests, `0` failed, `0` skipped).
+- **`cd client && npm run build`:** **Passed** (`2887` modules, `0` errors, `1.14s`).
+- **Live Chrome Deadline Workflow (`http://localhost:5173` → `http://localhost:5000`):** **Passed** (`8/8` steps: create with deadline `2026-12-28`, reload persistence, dashboard Upcoming Deadlines display, edit to `2026-12-20`, dashboard update, status change to `Offer` excluding from Upcoming Deadlines, cleanup + logout). Confirmed the earlier Journey 3 observation was Chrome `fill_form` spinbutton automation rather than an application defect.
+- **Server Restart Persistence Check (`PORT=5099`):** **Passed** (`SERVER_RESTART_PERSISTENCE_PASS { persistedCount: 1 }`; temp users/apps cleaned from Atlas).
+- **Dependency Audits:** `client/` (`0` vulnerabilities); `server/` (`npm audit --omit=dev`: `0` vulnerabilities; full `npm audit`: `2 moderate` via dev-only `nodemon`, `KI-01` preserved).
+
+### Remaining Tasks
+- Wait for Akash Das to review the supplementary report and formally accept Phase 9. Phase 10 remains unauthorized.
