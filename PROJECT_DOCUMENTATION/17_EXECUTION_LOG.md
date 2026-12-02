@@ -335,3 +335,41 @@
 
 ### Remaining Tasks
 - Await explicit authorization to begin **Phase 5 — Authentication**.
+
+---
+
+## Session 12 — Phase 5: Authentication & Security
+
+- **Date & Time:** `2026-12-02 20:03 IST`
+- **Development Phase:** Phase 5 — Authentication
+- **Objective:** Implement `bcryptjs` hashing, `HS256` JWTs in `HttpOnly` cookies, Signed Double-Submit Cookie CSRF protection, `authLimiter`, `express-validator` rules, `/api/auth/{csrf-token,register,login,me,logout}`, and frontend `AuthContext` + `ProtectedRoute`/`GuestRoute` + Login/Register integration.
+
+### Dependencies Installed (`server/`)
+- `bcryptjs@^3.0.3`, `jsonwebtoken@^9.0.3`, `cookie-parser@^1.4.7`
+
+### Files Created
+- `server/src/utils/{password,jwt,cookies}.js`
+- `server/src/middleware/{authMiddleware,csrfMiddleware,validateMiddleware}.js`
+- `server/src/validators/authValidators.js`
+- `server/src/controllers/authController.js`, `server/src/routes/authRoutes.js`
+- `server/tests/auth.test.js`
+- `client/src/contexts/AuthContext.jsx`
+- `client/src/features/auth/services/authService.js`
+- `client/src/routes/{ProtectedRoute,GuestRoute}.jsx`
+
+### Files Modified
+- `server/.env` (updated local `JWT_SECRET` with 64-char random hex; ignored by Git)
+- `server/package.json`, `server/package-lock.json`
+- `server/src/config/env.js`, `server/src/middleware/rateLimiter.js`, `server/src/routes/index.js`, `server/src/app.js`
+- `server/tests/{app,database}.test.js`
+- `client/src/{App.jsx,services/apiClient.js,routes/AppRoutes.jsx,components/layout/AppLayout.jsx,features/auth/pages/LoginPage.jsx,features/auth/pages/RegisterPage.jsx}`
+- `PROJECT_DOCUMENTATION/{01,03,05,09,10,14,17,19,INDEX}.md`
+
+### Tests Performed & Actual Results
+- `cd server && npm test`: **Passed** (`16/16` unit & mocked-DB tests).
+- `cd client && npm run build`: **Passed** (`2885` modules, `0` errors).
+- `cd server && npm audit --omit=dev`: **Passed** (`0` vulnerabilities); `npm audit`: `2 moderate` (`KI-01` via dev-only `nodemon`).
+- Live Atlas Auth Integration: **Not Verified** (Atlas TLS handshake failed with `SSL alert number 80`, likely dynamic ISP IP change).
+
+### Remaining Tasks
+- Refresh Atlas Network Access IP if needed for live auth test, and await explicit authorization to begin **Phase 6 — Job Application CRUD**.

@@ -1,8 +1,9 @@
 # 09 — API Documentation
 
-> **Implementation Status:** `Phase 3 — Health Endpoint Implemented; Auth & CRUD Planned`
+> **Implementation Status:** `Phase 5 — Health & Auth Endpoints Implemented; CRUD Planned`
 > - **Implemented & Verified:** `GET /api/health`
-> - **Planned (Phases 5–7):** `/api/auth/*` and `/api/applications/*`
+> - **Implemented & Mock-Tested:** `GET /api/auth/csrf-token`, `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`
+> - **Planned (Phases 6–7):** `/api/applications/*`
 
 ---
 
@@ -23,9 +24,11 @@
 | Domain | Method | Endpoint | Auth Required | Purpose | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Health** | `GET` | `/api/health` | No | Server health check | **Implemented & Verified** |
-| **Auth** | `POST` | `/api/auth/register` | No | Register a new user account | Planned |
-| **Auth** | `POST` | `/api/auth/login` | No | Authenticate user and issue JWT | Planned |
-| **Auth** | `GET` | `/api/auth/me` | Yes | Get currently authenticated user profile | Planned |
+| **Auth** | `GET` | `/api/auth/csrf-token` | No | Issue signed CSRF cookie & token | **Implemented & Mock-Tested** |
+| **Auth** | `POST` | `/api/auth/register` | No (CSRF) | Register user & set HTTP-only cookie | **Implemented & Mock-Tested** |
+| **Auth** | `POST` | `/api/auth/login` | No (CSRF) | Authenticate user & set HTTP-only cookie | **Implemented & Mock-Tested** |
+| **Auth** | `GET` | `/api/auth/me` | Yes (Cookie) | Get authenticated user profile | **Implemented & Mock-Tested** |
+| **Auth** | `POST` | `/api/auth/logout` | No (CSRF) | Clear HTTP-only auth cookie | **Implemented & Mock-Tested** |
 | **Applications** | `GET` | `/api/applications` | Yes | List user's applications (with search/filter/sort) | Planned |
 | **Applications** | `GET` | `/api/applications/stats` | Yes | Get aggregated application counts by status | Planned |
 | **Applications** | `GET` | `/api/applications/:id` | Yes | Get single application by ID (owner only) | Planned |

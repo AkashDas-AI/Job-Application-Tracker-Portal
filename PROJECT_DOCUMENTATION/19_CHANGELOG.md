@@ -89,5 +89,15 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Verified
 - Verified live MongoDB Atlas (`JobTrackerCluster` M0 Free, `job_tracker` DB) connection, `User` `email_1` unique index (`11000`), `JobApplication` indexes/relationship, and `npm start` + `/api/health` (`200 OK`).
 
+## [Phase 5 / v0.5.0] — 2026-12-02
+
+### Added
+- Installed `bcryptjs@^3.0.3`, `jsonwebtoken@^9.0.3`, and `cookie-parser@^1.4.7` locally in `server/`.
+- Implemented backend auth endpoints (`/api/auth/{csrf-token,register,login,me,logout}`), `protect` middleware, Signed Double-Submit Cookie CSRF middleware, `authLimiter`, `express-validator` rules, and `server/tests/auth.test.js` (`16/16` passing).
+- Integrated frontend `AuthContext`, `authService`, `ProtectedRoute`, `GuestRoute`, in-memory CSRF interceptor in `apiClient.js`, and connected `LoginPage`, `RegisterPage`, and `AppLayout` logout.
+
+### Modified
+- Updated `PROJECT_DOCUMENTATION/{01,03,05,09,10,14,17,19,INDEX}.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

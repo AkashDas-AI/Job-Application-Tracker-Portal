@@ -18,12 +18,15 @@ Job Application Tracker Portal/
 │   │   │   ├── layout/AppLayout.jsx
 │   │   │   └── ui/{Button,Card,Input,StatusBadge}.jsx
 │   │   ├── constants/applications.js
+│   │   ├── contexts/AuthContext.jsx
 │   │   ├── features/
 │   │   │   ├── applications/pages/{ApplicationsPage,ApplicationFormPage}.jsx
-│   │   │   ├── auth/pages/{LoginPage,RegisterPage}.jsx
+│   │   │   ├── auth/
+│   │   │   │   ├── pages/{LoginPage,RegisterPage}.jsx
+│   │   │   │   └── services/authService.js
 │   │   │   └── dashboard/pages/DashboardPage.jsx
 │   │   ├── pages/NotFoundPage.jsx
-│   │   ├── routes/AppRoutes.jsx
+│   │   ├── routes/{AppRoutes,GuestRoute,ProtectedRoute}.jsx
 │   │   ├── services/apiClient.js
 │   │   ├── App.jsx
 │   │   ├── index.css
@@ -36,15 +39,17 @@ Job Application Tracker Portal/
 ├── server/
 │   ├── src/
 │   │   ├── config/{database,env}.js
-│   │   ├── controllers/healthController.js
-│   │   ├── middleware/{errorMiddleware,rateLimiter}.js
+│   │   ├── controllers/{authController,healthController}.js
+│   │   ├── middleware/{authMiddleware,csrfMiddleware,errorMiddleware,rateLimiter,validateMiddleware}.js
 │   │   ├── models/{JobApplication,User}.js
-│   │   ├── routes/{healthRoutes,index}.js
-│   │   ├── utils/AppError.js
+│   │   ├── routes/{authRoutes,healthRoutes,index}.js
+│   │   ├── utils/{AppError,cookies,jwt,password}.js
+│   │   ├── validators/authValidators.js
 │   │   ├── app.js
 │   │   └── server.js
 │   ├── tests/
 │   │   ├── app.test.js             # Express API & middleware tests (7/7 passing)
+│   │   ├── auth.test.js            # Auth, JWT, cookie & CSRF tests (5/5 passing)
 │   │   └── database.test.js        # Env & Mongoose schema tests (4/4 passing)
 │   ├── .env.example                # Safe backend env template
 │   ├── package.json

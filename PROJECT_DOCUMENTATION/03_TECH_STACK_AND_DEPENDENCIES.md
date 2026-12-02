@@ -47,10 +47,10 @@
 | `express-validator` | Request payload validation and sanitization | `^7.3.2` |
 | `nodemon` | Auto-restarts dev server on file changes | `^3.1.14` (devDependency) |
 | `mongoose` | MongoDB ODM for schemas, validation, relationships, and indexes | `^9.13.1` |
-| `bcryptjs` | Password hashing and salt verification | *Not yet installed (Phase 5)* |
-| `jsonwebtoken` | Signing and verifying JSON Web Tokens (JWT) | *Not yet installed (Phase 5)* |
-| `cookie-parser` | Parses HTTP-only cookies on incoming requests | *Not yet installed (Phase 5)* |
-| CSRF Protection | Protects cookie-based auth mutations against CSRF | *Not yet installed (Phase 5)* |
+| `bcryptjs` | Password hashing and salt verification | `^3.0.3` |
+| `jsonwebtoken` | Signing and verifying JSON Web Tokens (JWT) | `^9.0.3` |
+| `cookie-parser` | Parses HTTP-only cookies on incoming requests | `^1.4.7` |
+| CSRF Protection (`node:crypto` Signed Double-Submit Cookie) | Protects cookie-based auth mutations against CSRF | Implemented (built-in `node:crypto`) |
 
 ---
 
