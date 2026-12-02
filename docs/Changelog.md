@@ -163,3 +163,13 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Verified
 - Verified 7-step Deadline Workflow E2E in Chrome (`2026-12-28` → `2026-12-20` → `Offer` exclusion), confirming the earlier `fill_form` date-input issue was automation interaction rather than an application defect.
 - Verified data persistence across a live server process stop/restart against MongoDB Atlas (`job_tracker`).
+
+## [Phase 10 / v1.0.0] — 2026-12-03
+
+### Phase 10 Completed: Public GitHub Publication and Repository Handover
+- **Repository:** `https://github.com/AkashDas-AI/Job-Application-Tracker-Portal` (Owner: `AkashDas-AI`, Visibility: `Public`, Default Branch: `main`, Remote: `origin`).
+- **Stages 10.1–10.6 Completed & Verified:**
+  - **10.1–10.2 (Audit & Security Cleanup):** Verified clean history, `.gitignore` rules, zero real secrets in tracked files or commit history, zero production dependency vulnerabilities (`client` & `server --omit=dev`), and exclusion of `server/.env`, `docs/Interview-Preparation-Guide.md`, and `docs/Execution-Log.md`.
+  - **10.3–10.4 (README, Screenshots & Validation):** Rewrote `README.md` with 16 technology badges, 22-link Table of Contents, Mermaid architecture diagram, setup/API/security sections, and 10 showcase screenshots (`images/01`–`10`); added `npm test` to `client/package.json` (`2/2` client service tests, `26/26` backend tests, `vite build` passing).
+  - **10.5–10.6 (Publication & Handover):** Created public GitHub repository, pushed `main` (`origin/main`) preserving full history, configured GitHub About description and 12 topics, and verified live README, TOC links, screenshots, 19 public `docs/` files, `LICENSE`, and absence of private/env files.
+- **Closure Decision:** **Phase 10 is officially COMPLETE and CLOSED.** Production deployment to Vercel and Render remains outside Phase 10 scope (not deployed). Any future enhancements or deployment belong to a separate future phase.
