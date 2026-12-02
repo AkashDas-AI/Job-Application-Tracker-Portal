@@ -1,55 +1,52 @@
-# 16 — GitHub and Version Control
+# GitHub and Version Control
 
-> **Implementation Status:** `Phase 1 — Local Git Inspected & Configured`
-> Existing `.git/` repository preserved on branch `main` (no commits yet). `.gitignore` and `.gitattributes` created.
+> **Implementation Status:** `Phase 10 — Officially COMPLETE and CLOSED`  
+> The repository is published publicly on GitHub on branch `main`, tracking `origin/main`. Production deployment to Vercel and Render remains outside Phase 10 scope.
 
 ---
 
-## 1. Repository Information
+## 1. Published Repository Information
 
-- **Local Git Status:** Initialized (`.git/` present, branch `main`, 0 commits)
-- **Repository URL:** *To be linked when pushing to GitHub*
+- **Repository Name:** `Job-Application-Tracker-Portal`
+- **Owner:** `AkashDas-AI`
+- **Public URL:** `https://github.com/AkashDas-AI/Job-Application-Tracker-Portal`
+- **Clone URL:** `https://github.com/AkashDas-AI/Job-Application-Tracker-Portal.git`
+- **Visibility:** `Public`
 - **Default Branch:** `main`
+- **Remote Name:** `origin` (`origin/main`)
+- **GitHub About Description:** `Full-stack MERN application for managing job applications, tracking application statuses, and monitoring job-search progress through an analytics dashboard.`
+- **GitHub Topics:** `mern-stack`, `react`, `nodejs`, `express`, `mongodb`, `mongoose`, `tailwindcss`, `job-tracker`, `job-application-tracker`, `full-stack`, `rest-api`, `jwt-authentication`
 
 ---
 
-## 2. Planned Branch Strategy
+## 2. Branch and Commit Conventions
 
-- `main`: Stable, verified code matching completed phases.
-- `phase-<N>-<topic>` or `feat/<feature-name>`: Working branches for each phase or feature, merged into `main` after verification.
-
----
-
-## 3. Commit Conventions (Mandatory)
-
-All commits must follow the strict scope-based Conventional Commits format:
-
-`type(scope): specific description of the change`
-
-- **Approved Types:** `feat`, `fix`, `test`, `docs`, `refactor`, `style`, `build`, `chore`, `security`
-- **Recommended Scopes:** `setup`, `git`, `environment`, `frontend`, `routing`, `layout`, `ui`, `auth`, `applications`, `dashboard`, `api`, `server`, `middleware`, `database`, `models`, `validation`, `security`, `testing`, `deployment`, `documentation`
-- **Rules:** Lowercase imperative wording after the colon; separate commits for logically distinct changes; never use vague messages (`initial commit`, `update files`, `changes`).
+- **`main`:** Primary stable branch containing all verified Phase 1–10 commits.
+- **Conventional Commits Format:** `type(scope): specific description of the change`
+  - **Approved Types:** `feat`, `fix`, `test`, `docs`, `refactor`, `style`, `build`, `chore`, `security`
+  - **Rules:** Lowercase imperative wording after the colon; keep commits focused and atomic; never rewrite, amend, or force-push shared `main` history.
 
 ---
 
-## 4. Planned `.gitignore` Requirements (Phase 1)
+## 3. Local vs. Remote Git Workflow
 
-When `.gitignore` is created in Phase 1, it **must exclude**:
-- `node_modules/` (both `client/node_modules/` and `server/node_modules/`)
-- `.env` and environment-specific secret files (`.env.local`, `.env.*.local`)
-- Build output (`dist/`, `build/`)
-- Logs and temporary files (`*.log`, `npm-debug.log*`, `tmp/`)
-- Local tool caches (`.vite/`, `.cache/`, `.eslintcache`)
-- OS-generated files (`.DS_Store`, `Thumbs.db`, `Desktop.ini`)
-
-It **must NOT ignore**:
-- `package-lock.json` (required for deterministic `npm ci` restoration)
-- Source code (`client/src/`, `server/`)
-- Documentation (`docs/`, `README.md`)
-- `.env.example` templates and `.nvmrc`
+- **Local Commits (`git add`, `git commit`):** Record changes only in your local `.git/` history on `main`.
+- **Pushing to GitHub (`git push`):** Uploads committed `main` history to `origin/main`.
+- **Standard Future Update Flow:**
+  ```bash
+  git status                         # Inspect modified/untracked files before staging
+  git add <intended-files>           # Stage only intended tracked files
+  git commit -m "type(scope): ..."   # Create a local Conventional Commit
+  git push                           # Sync local main to origin/main
+  ```
 
 ---
 
-## 5. Important Commits
+## 4. `.gitignore` and Secret Protection Rules
 
-*No commits recorded yet.*
+Root `.gitignore` protects sensitive and generated files from ever being committed or pushed to GitHub:
+- **Excluded Secrets & Private Files:** `.env`, `client/.env`, `server/.env`, `docs/Interview-Preparation-Guide.md`, `docs/Execution-Log.md`
+- **Excluded Dependencies & Build Artifacts:** `node_modules/`, `client/node_modules/`, `server/node_modules/`, `dist/`, `client/dist/`, `coverage/`, `logs/`
+- **Tracked Safe Files:** `client/.env.example`, `server/.env.example`, `package-lock.json`, `client/`, `server/`, `docs/` (public docs), `images/`, `LICENSE`, `README.md`
+
+Never force-add (`git add -f`) `.env` files or private local documents.
