@@ -45,7 +45,7 @@ When `.gitignore` is created in Phase 1, it **must exclude**:
 It **must NOT ignore**:
 - `package-lock.json` (required for deterministic `npm ci` restoration)
 - Source code (`client/src/`, `server/`)
-- Documentation (`PROJECT_DOCUMENTATION/`, `README.md`)
+- Documentation (`docs/`, `README.md`)
 - `.env.example` templates and `.nvmrc`
 
 ---

@@ -7,11 +7,11 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ## [Phase 0 / v0.0.1] — 2026-12-02
 
 ### Added
-- Created `PROJECT_DOCUMENTATION/` central technical knowledge base.
+- Created `docs/` central technical knowledge base.
 - Added documentation index (`README.md`) and mandatory documentation maintenance rules.
 - Added baseline specifications (`01` through `19`) clearly distinguishing planned MERN architecture from current Phase 0 status.
 - Added `assets/` subfolders (`architecture/`, `database/`, `api/`, `screenshots/`).
-- Recorded initial session in `17_EXECUTION_LOG.md`.
+- Recorded initial session in `Execution-Log.md`.
 
 ## [Phase 0 / v0.0.2] — 2026-12-02
 
@@ -20,7 +20,7 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - `21_CLEANUP_AND_ARCHIVAL_GUIDE.md` covering safe cleanup of `node_modules/` and `dist/`, secret exclusion checks, Git archival, and machine restoration.
 
 ### Modified
-- Updated `README.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `16_GITHUB_AND_VERSION_CONTROL.md`, and `17_EXECUTION_LOG.md`.
+- Updated `README.md`, `Project-Folder-Structure.md`, `Environment-And-Configuration.md`, `GitHub-And-Version-Control.md`, and `Execution-Log.md`.
 
 ## [Phase 1 / v0.1.0] — 2026-12-02
 
@@ -29,14 +29,14 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Base `client/` and `server/` directory structure (`client/src`, `client/public`, `server/src`, `server/tests`), `package.json` manifests, and `.env.example` templates.
 
 ### Modified
-- Synchronized `01_PROJECT_OVERVIEW.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `08_DATABASE_DESIGN.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `16_GITHUB_AND_VERSION_CONTROL.md`, `17_EXECUTION_LOG.md`, `20_ENVIRONMENT_SETUP_AND_RESTORATION.md`, and `PROJECT_DOCUMENTATION/README.md` with Phase 1 state and Master Plan alignment.
+- Synchronized `Project-Overview.md`, `Project-Folder-Structure.md`, `Database-Design.md`, `Environment-And-Configuration.md`, `GitHub-And-Version-Control.md`, `Execution-Log.md`, `20_ENVIRONMENT_SETUP_AND_RESTORATION.md`, and `docs/README.md` with Phase 1 state and Master Plan alignment.
 
 ## [Phase 1 / v0.1.1] — 2026-12-02
 
 ### Changed
-- Renamed `PROJECT_DOCUMENTATION/README.md` to `PROJECT_DOCUMENTATION/INDEX.md` and updated the link in root `README.md`.
-- Aligned `03_TECH_STACK_AND_DEPENDENCIES.md` with the complete MERN, security, and deployment stack (clearly marked as planned).
-- Aligned `10_AUTHENTICATION_AND_SECURITY.md` with HTTP-only cookies, CSRF protection, Helmet, CORS, rate limiting, and `express-validator` (clearly marked as planned).
+- Renamed `docs/README.md` to `docs/README.md` and updated the link in root `README.md`.
+- Aligned `Tech-Stack-And-Dependencies.md` with the complete MERN, security, and deployment stack (clearly marked as planned).
+- Aligned `Authentication-And-Security.md` with HTTP-only cookies, CSRF protection, Helmet, CORS, rate limiting, and `express-validator` (clearly marked as planned).
 
 ## [Phase 2 / v0.2.0] — 2026-12-02
 
@@ -46,14 +46,14 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Added synthetic demo dataset (`MOCK_APPLICATIONS`) and `apiClient` Axios instance.
 
 ### Modified
-- Updated `01_PROJECT_OVERVIEW.md`, `03_TECH_STACK_AND_DEPENDENCIES.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `06_FRONTEND_ARCHITECTURE.md`, `12_MODULES_AND_COMPONENTS.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `INDEX.md`.
+- Updated `Project-Overview.md`, `Tech-Stack-And-Dependencies.md`, `Project-Folder-Structure.md`, `Frontend-Architecture.md`, `Modules-And-Components.md`, `Testing-And-Validation.md`, `Execution-Log.md`, and `README.md`.
 
 ## [Phase 2 / v0.2.1] — 2026-12-02
 
 ### Fixed
 - Added `jobUrl` protocol/URL validation, `applicationDeadline >= appliedDate` validation, and invalid-ID `EmptyState` handling in `ApplicationFormPage.jsx`.
 - Added email format validation in `LoginPage.jsx`.
-- Recorded `npm audit` (`0 vulnerabilities`), updated `vite build` timing, and logged unverified Chrome DevTools browser check in `14_TESTING_AND_VALIDATION.md`.
+- Recorded `npm audit` (`0 vulnerabilities`), updated `vite build` timing, and logged unverified Chrome DevTools browser check in `Testing-And-Validation.md`.
 
 ## [Phase 3 / v0.3.0] — 2026-12-02
 
@@ -62,14 +62,14 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Implemented `server/src/{app,server}.js`, `config/env.js`, `utils/AppError.js`, `middleware/{rateLimiter,errorMiddleware}.js`, `controllers/healthController.js`, `routes/{healthRoutes,index}.js`, and `tests/app.test.js` (`5/5` passing).
 
 ### Modified
-- Updated `01_PROJECT_OVERVIEW.md`, `03_TECH_STACK_AND_DEPENDENCIES.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `07_BACKEND_ARCHITECTURE.md`, `09_API_DOCUMENTATION.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `INDEX.md`.
+- Updated `Project-Overview.md`, `Tech-Stack-And-Dependencies.md`, `Project-Folder-Structure.md`, `Backend-Architecture.md`, `Api-Documentation.md`, `Environment-And-Configuration.md`, `Testing-And-Validation.md`, `Execution-Log.md`, and `README.md`.
 
 ## [Phase 3 / v0.3.1] — 2026-12-02
 
 ### Added
 - `validateEnv()` startup validation in `server/src/config/env.js` and `createRateLimiter()` factory in `server/src/middleware/rateLimiter.js`.
 - Rate-limiter `429` and environment validation tests in `server/tests/app.test.js` (`7/7` passing).
-- Documented `nodemon > minimatch` dev-only advisory (`KI-01`) in `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md` and `npm run dev`/`npm start` verification in `14_TESTING_AND_VALIDATION.md`.
+- Documented `nodemon > minimatch` dev-only advisory (`KI-01`) in `Known-Issues-And-Troubleshooting.md` and `npm run dev`/`npm start` verification in `Testing-And-Validation.md`.
 
 ## [Phase 4 / v0.4.0] — 2026-12-02
 
@@ -79,7 +79,7 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Added `MONGO_URI` validation in `env.js` and DB-first startup + `SIGINT`/`SIGTERM` graceful shutdown in `server.js`.
 
 ### Modified
-- Updated `server/.env.example`, `server/tests/app.test.js`, and `PROJECT_DOCUMENTATION/{01,03,05,07,08,14,17,19,INDEX}.md`.
+- Updated `server/.env.example`, `server/tests/app.test.js`, and `docs/{01,03,05,07,08,14,17,19,INDEX}.md`.
 
 ## [Phase 4 / v0.4.1] — 2026-12-02
 
@@ -97,14 +97,14 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Integrated frontend `AuthContext`, `authService`, `ProtectedRoute`, `GuestRoute`, in-memory CSRF interceptor in `apiClient.js`, and connected `LoginPage`, `RegisterPage`, and `AppLayout` logout.
 
 ### Modified
-- Updated `PROJECT_DOCUMENTATION/{01,03,05,09,10,14,17,19,INDEX}.md`.
+- Updated `docs/{01,03,05,09,10,14,17,19,INDEX}.md`.
 
 ## [Phase 5 / v0.5.1] — 2026-12-02
 
 ### Fixed & Verified
 - Diagnosed Atlas `SSL alert number 80` (`KI-03`: dynamic ISP IP change `49.47.154.78` → `49.47.154.221`) and updated Atlas Network Access.
 - Verified live MongoDB Atlas end-to-end auth & CSRF integration and live Chrome DevTools browser auth E2E (`register`, `/me` reload restore, `logout`, `login`, `ProtectedRoute`/`GuestRoute`, zero `localStorage` tokens).
-- Updated `10_AUTHENTICATION_AND_SECURITY.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md`.
+- Updated `Authentication-And-Security.md`, `Testing-And-Validation.md`, `Execution-Log.md`, and `Known-Issues-And-Troubleshooting.md`.
 
 ## [Phase 6 / v0.6.0] — 2026-12-02
 
@@ -114,13 +114,13 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 
 ### Changed
 - Connected `ApplicationsPage.jsx` and `ApplicationFormPage.jsx` to live backend CRUD APIs using canonical `jobTitle` and `deadline` fields with loading, error, empty, and delete-confirmation states.
-- Updated `PROJECT_DOCUMENTATION/{01,05,08,09,12,14,17,19,INDEX}.md`.
+- Updated `docs/{01,05,08,09,12,14,17,19,INDEX}.md`.
 
 ## [Phase 6 / v0.6.1] — 2026-12-02
 
 ### Verified & Documented
 - Completed live Chrome DevTools browser CRUD E2E verification (`register`, empty state, create, edit, reload persistence, delete) against MongoDB Atlas.
-- Documented retained `403 Forbidden` vs `404 Not Found` ownership response decision in `10_AUTHENTICATION_AND_SECURITY.md`.
+- Documented retained `403 Forbidden` vs `404 Not Found` ownership response decision in `Authentication-And-Security.md`.
 
 ## [Phase 7 / v0.7.0] — 2026-12-02
 
@@ -132,13 +132,13 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Changed
 - Replaced `MOCK_APPLICATIONS` in `DashboardPage.jsx` with live `/api/dashboard/stats` KPIs, 6-status summary, Recharts PieChart + BarChart, Recent Applications, and Upcoming Deadlines.
 - Connected `ApplicationsPage.jsx` to server-side debounced search, status filter, sort selector, and pagination controls.
-- Updated `PROJECT_DOCUMENTATION/{01,05,06,07,09,14,17,19,INDEX}.md`.
+- Updated `docs/{01,05,06,07,09,14,17,19,INDEX}.md`.
 
 ## [Phase 8 / v0.8.0] — 2026-12-02
 
 ### Improved
 - Polished UI primitives (`Button`, `Input`, `StatusBadge`), `index.css` (`prefers-reduced-motion`), `AppLayout` (Skip link, Escape-key mobile drawer, `aria-expanded`), `LoginPage`/`RegisterPage` (Show/Hide password toggle, `autoComplete`), `DashboardPage` (6-status responsive grid, `min-w-0` chart containers), `ApplicationsPage` (`break-words`, `id`/`name` filter attributes, `aria-live`), `ApplicationFormPage` (3-section layout, mobile-stacked buttons), and `NotFoundPage`.
-- Verified all 7 routes in Chrome at `375px`, `768px`, and `1440px` with zero horizontal overflow and saved 5 screenshots in `PROJECT_DOCUMENTATION/assets/screenshots/`.
+- Verified all 7 routes in Chrome at `375px`, `768px`, and `1440px` with zero horizontal overflow and saved 5 screenshots in `docs/assets/screenshots/`.
 
 ### Modified / Removed / Fixed
 - None (initial setup).

@@ -60,7 +60,7 @@ Job Application Tracker Portal/
 │   ├── .env.example                # Safe backend env template
 │   ├── package.json
 │   └── package-lock.json           # Generated lockfile for npm ci
-├── PROJECT_DOCUMENTATION/          # Central technical knowledge base (22 docs + assets/screenshots/*.png)
+├── docs/          # Central technical knowledge base (22 docs + assets/screenshots/*.png)
 ├── .gitattributes                  # Cross-platform line-ending rules
 ├── .gitignore                      # Excludes node_modules/, .env, dist/, logs, caches
 ├── .nvmrc                          # Pinned Node.js version (22.23.2)
@@ -74,7 +74,7 @@ Job Application Tracker Portal/
 
 ```text
 Job Application Tracker Portal/
-├── PROJECT_DOCUMENTATION/          # Central technical knowledge base (Implemented)
+├── docs/          # Central technical knowledge base (Implemented)
 ├── client/                         # React.js frontend application (Planned)
 │   ├── public/
 │   ├── src/
@@ -114,8 +114,8 @@ Job Application Tracker Portal/
 
 | Folder | Status | Responsibility |
 | :--- | :--- | :--- |
-| `PROJECT_DOCUMENTATION/` | **Implemented** | Central technical documentation, diagrams, logs, and changelogs |
-| `PROJECT_DOCUMENTATION/assets/` | **Implemented** | Visual assets (`architecture/`, `database/`, `api/`, `screenshots/`) |
+| `docs/` | **Implemented** | Central technical documentation, diagrams, logs, and changelogs |
+| `docs/assets/` | **Implemented** | Visual assets (`architecture/`, `database/`, `api/`, `screenshots/`) |
 | `client/` | Planned | React SPA, routing, state management, and UI components |
 | `server/` | Planned | Express API server, Mongoose models, auth middleware, and business logic |
 
@@ -123,4 +123,4 @@ Job Application Tracker Portal/
 
 ## 4. Structure Change Log
 
-- **2026-12-02 (Phase 0):** Created `PROJECT_DOCUMENTATION/` with 19 numbered docs, `README.md` index, and 4 `assets/` subfolders.
+- **2026-12-02 (Phase 0):** Created `docs/` with 19 numbered docs, `README.md` index, and 4 `assets/` subfolders.

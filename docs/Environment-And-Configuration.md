@@ -11,7 +11,7 @@
 - **Git:** `2.51.0.windows.2` (verified)
 - **MongoDB:** MongoDB Atlas cluster (to be configured in Phase 4)
 
-> **Isolation Model:** Frontend and backend dependencies are isolated in `client/node_modules/` and `server/node_modules/` with separate `package.json` and `package-lock.json` files. Node.js itself and the npm global cache remain system-level. See [20_ENVIRONMENT_SETUP_AND_RESTORATION.md](./20_ENVIRONMENT_SETUP_AND_RESTORATION.md) and [21_CLEANUP_AND_ARCHIVAL_GUIDE.md](./21_CLEANUP_AND_ARCHIVAL_GUIDE.md) for full setup, restoration (`npm ci`), and cleanup procedures.
+> **Isolation Model:** Frontend and backend dependencies are isolated in `client/node_modules/` and `server/node_modules/` with separate `package.json` and `package-lock.json` files. Node.js itself (`v22.23.2` in `.nvmrc`) and the npm global cache remain system-level. Use `npm ci` inside `client/` and `server/` for reproducible installation.
 
 ---
 

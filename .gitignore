@@ -44,3 +44,7 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
+
+# Personal Interview Prep & Internal Session Logs (local only; do not push to GitHub)
+docs/Interview-Preparation-Guide.md
+docs/Execution-Log.md

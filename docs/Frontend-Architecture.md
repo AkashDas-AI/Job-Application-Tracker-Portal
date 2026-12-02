@@ -2,7 +2,7 @@
 
 > **Implementation Status:** `Phase 8 — UI Polishing, Accessibility & Responsive Verification Completed`
 > - **Implemented:** Vite + React 19 + Tailwind CSS v4, `AuthContext`, `ProtectedRoute`/`GuestRoute`, `AppLayout` (Skip link, Escape-key mobile drawer, `aria-expanded`), `Button` & `Input` (`aria-invalid`, `role="alert"`, touch-friendly heights), `StatusBadge` (color + dot indicator), `DashboardPage` (KPIs, 6-status grid, Recharts PieChart + BarChart), `ApplicationsPage` (server-side search/filter/sort/pagination, `break-words`, `aria-live`), `ApplicationFormPage` (3 sectioned layout, mobile-stacked actions), `LoginPage`/`RegisterPage` (Show/Hide password toggle, `autoComplete`), `NotFoundPage`, and `prefers-reduced-motion` support.
-> - **Verified:** Live Chrome responsive verification at `375px`, `768px`, and `1440px` across all 7 routes (`scrollWidth <= innerWidth`), with screenshots stored in `PROJECT_DOCUMENTATION/assets/screenshots/`.
+> - **Verified:** Live Chrome responsive verification at `375px`, `768px`, and `1440px` across all 7 routes (`scrollWidth <= innerWidth`), with screenshots stored in `docs/assets/screenshots/`.
 
 ---
 

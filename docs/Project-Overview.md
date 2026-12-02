@@ -59,7 +59,7 @@ This project solves these problems by providing a dedicated, authenticated, data
 2. Implement secure authentication and authorization (bcrypt password hashing, JWT verification, strict user ownership checks).
 3. Design a normalized, indexed MongoDB schema with Mongoose validation.
 4. Provide a responsive, intuitive user interface with clear feedback, validation, and error handling.
-5. Maintain complete, synchronized technical documentation inside `PROJECT_DOCUMENTATION/` across all 10 development phases.
+5. Maintain complete, synchronized technical documentation inside `docs/` across all 10 development phases.
 
 ---
 
@@ -83,7 +83,7 @@ This project solves these problems by providing a dedicated, authenticated, data
 
 | Phase | Title | Target Schedule | Primary Focus | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 0** | Documentation Initialization | Pre-Day 1 | `PROJECT_DOCUMENTATION/` structure, index, governance rules, baseline specs | **Completed** |
+| **Phase 0** | Documentation Initialization | Pre-Day 1 | `docs/` structure, index, governance rules, baseline specs | **Completed** |
 | **Phase 1** | Setup | Day 1–2 | Tooling verification, root configs (`.gitignore`, `.nvmrc`, `.gitattributes`), `client/` & `server/` base structure, `.env.example` | **Completed** |
 | **Phase 2** | Frontend Creation | Day 3–7 | React + Vite + Tailwind CSS, React Router, layout, reusable components, pages | **Completed** |
 | **Phase 3** | Backend Setup | Day 8–10 | Node.js + Express server, REST architecture, routes, controllers, middleware, validation | **Completed** |
