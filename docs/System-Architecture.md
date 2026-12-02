@@ -1,7 +1,7 @@
-# 04 — System Architecture
+# System Architecture
 
-> **Implementation Status:** `Phase 0 — Planned Architecture`
-> This document describes the target 3-tier MERN architecture. No application code exists yet.
+> **Implementation Status:** `Implemented & Verified (Phases 1–10 Complete; Not Deployed)`
+> This document describes the implemented 3-tier MERN architecture of the Job Application Tracker Portal.
 
 ---
 
@@ -15,49 +15,49 @@ The **Job Application Tracker Portal** follows a decoupled **3-tier client-serve
 
 ---
 
-## 2. Planned Architecture Diagram
+## 2. Implemented Architecture Diagram
 
 ```mermaid
 flowchart LR
-    subgraph Client["Presentation Layer (React SPA)"]
+    subgraph Client["Presentation Layer (React 19 + Vite 8 SPA)"]
         UI["Pages & Components"]
-        State["Auth & App Context"]
-        HTTP["Axios API Client"]
+        State["AuthContext & Page State"]
+        HTTP["Axios Client (withCredentials + CSRF Interceptor)"]
         UI --> State --> HTTP
     end
 
-    subgraph Server["Application Layer (Node.js + Express)"]
-        MW["CORS / Helmet / JSON Parser"]
-        Routes["Express Routers"]
-        AuthMW["JWT Auth & Ownership Middleware"]
-        ValMW["Validation Middleware"]
-        Ctrl["Controllers & Business Logic"]
+    subgraph Server["Application Layer (Node.js 22 + Express 5)"]
+        MW["Helmet / CORS / Rate Limit / JSON / Cookies"]
+        Routes["Express Routers (/api/*)"]
+        AuthMW["JWT Cookie Auth (protect) & CSRF (verifyCsrf)"]
+        ValMW["express-validator & validateRequest"]
+        Ctrl["Controllers & Ownership Checks"]
         ErrMW["Central Error Handler"]
         MW --> Routes --> AuthMW --> ValMW --> Ctrl --> ErrMW
     end
 
-    subgraph DB["Data Layer (MongoDB)"]
-        Mongoose["Mongoose ODM Models"]
-        Mongo[("MongoDB Collections\n(users, applications)")]
+    subgraph DB["Data Layer (MongoDB Atlas)"]
+        Mongoose["Mongoose 9 ODM Models"]
+        Mongo[("MongoDB Collections\n(users, jobapplications)")]
         Mongoose <--> Mongo
     end
 
-    HTTP <-->|"HTTPS / JSON (REST API + Bearer JWT)"| MW
+    HTTP <-->|"HTTP/HTTPS JSON (HttpOnly Cookie JWT + X-CSRF-Token)"| MW
     Ctrl <--> Mongoose
 ```
 
 ---
 
-## 3. Layer Responsibilities (Planned)
+## 3. Layer Responsibilities (Implemented)
 
-### 3.1 Frontend Layer
-- Renders views (`Login`, `Register`, `Dashboard`, `Applications`, `ApplicationForm`).
-- Attaches JWT `Authorization: Bearer <token>` header to protected API requests.
-- Handles `401 Unauthorized` responses by clearing stale session state and redirecting to Login.
+### 3.1 Frontend Layer (`client/`)
+- Renders views (`LoginPage`, `RegisterPage`, `DashboardPage`, `ApplicationsPage`, `ApplicationFormPage`, `NotFoundPage`).
+- Uses `withCredentials: true` on `apiClient` so the browser automatically sends the `HttpOnly` `access_token` cookie, and caches the `X-CSRF-Token` in memory for mutating requests.
+- Hydrates session state via `GET /api/auth/me` in `AuthContext` and enforces `ProtectedRoute` / `GuestRoute` redirects.
 
-### 3.2 Backend Layer
-- Exposes versioned or structured REST endpoints under `/api/auth` and `/api/applications`.
-- Verifies JWT signatures before allowing access to protected routes.
+### 3.2 Backend Layer (`server/`)
+- Exposes REST endpoints under `/api/health`, `/api/auth`, `/api/applications`, and `/api/dashboard`.
+- Verifies `HS256` JWTs from `HttpOnly` cookies (including database user-existence check) and Signed Double-Submit Cookie CSRF tokens before executing controllers.
 - Enforces user ownership (`application.userId === req.user.id`) on single-resource operations.
 - Normalizes error responses into a consistent JSON structure.
 

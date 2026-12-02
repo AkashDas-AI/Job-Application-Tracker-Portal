@@ -1,7 +1,7 @@
-# 11 — Data Flow and Request Lifecycle
+# Data Flow and Request Lifecycle
 
-> **Implementation Status:** `Phase 0 — Planned Lifecycle Flows`
-> These flows represent the planned end-to-end execution paths for the MERN stack.
+> **Implementation Status:** `Implemented & Verified`
+> These flows describe the implemented end-to-end execution paths for the MERN stack.
 
 ---
 
@@ -10,30 +10,30 @@
 ```text
 React Form / UI Event
   ↓
-Axios Request (with Bearer JWT)
+Axios Request (withCredentials: true + in-memory X-CSRF-Token on mutations)
+  ↓
+Security Middleware (Helmet, CORS, JSON Parser, Cookie Parser, Rate Limiter)
   ↓
 Express Router
   ↓
-Authentication Middleware (JWT verify)
+Authentication & CSRF Middleware (protect JWT cookie + verifyCsrf)
   ↓
-Validation Middleware
+Validation Middleware (express-validator + validateRequest)
   ↓
-Controller (Business Logic & Ownership Check)
+Controller (Business Logic, Field Whitelisting & Ownership Check)
   ↓
-Mongoose Model
+Mongoose Model / Aggregation Pipeline
   ↓
-MongoDB
+MongoDB Atlas (job_tracker)
   ↓
 JSON Response
   ↓
-React State Update
-  ↓
-Updated UI
+React State Update & UI Feedback
 ```
 
 ---
 
-## 2. Planned Sequence Flows
+## 2. Implemented Sequence Flows
 
 ### 2.1 User Registration & Login
 ```mermaid
