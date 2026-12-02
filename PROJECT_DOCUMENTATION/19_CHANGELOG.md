@@ -134,5 +134,11 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Connected `ApplicationsPage.jsx` to server-side debounced search, status filter, sort selector, and pagination controls.
 - Updated `PROJECT_DOCUMENTATION/{01,05,06,07,09,14,17,19,INDEX}.md`.
 
+## [Phase 8 / v0.8.0] — 2026-12-02
+
+### Improved
+- Polished UI primitives (`Button`, `Input`, `StatusBadge`), `index.css` (`prefers-reduced-motion`), `AppLayout` (Skip link, Escape-key mobile drawer, `aria-expanded`), `LoginPage`/`RegisterPage` (Show/Hide password toggle, `autoComplete`), `DashboardPage` (6-status responsive grid, `min-w-0` chart containers), `ApplicationsPage` (`break-words`, `id`/`name` filter attributes, `aria-live`), `ApplicationFormPage` (3-section layout, mobile-stacked buttons), and `NotFoundPage`.
+- Verified all 7 routes in Chrome at `375px`, `768px`, and `1440px` with zero horizontal overflow and saved 5 screenshots in `PROJECT_DOCUMENTATION/assets/screenshots/`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

@@ -60,7 +60,7 @@ Job Application Tracker Portal/
 │   ├── .env.example                # Safe backend env template
 │   ├── package.json
 │   └── package-lock.json           # Generated lockfile for npm ci
-├── PROJECT_DOCUMENTATION/          # Central technical knowledge base (22 docs + assets/)
+├── PROJECT_DOCUMENTATION/          # Central technical knowledge base (22 docs + assets/screenshots/*.png)
 ├── .gitattributes                  # Cross-platform line-ending rules
 ├── .gitignore                      # Excludes node_modules/, .env, dist/, logs, caches
 ├── .nvmrc                          # Pinned Node.js version (22.23.2)

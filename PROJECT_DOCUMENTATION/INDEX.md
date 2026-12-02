@@ -3,7 +3,7 @@
 **Project:** Job Application Tracker Portal  
 **Author:** Akash Das  
 **Stack:** MERN (MongoDB, Express.js, React.js, Node.js)  
-**Current Phase:** `Phase 7 — Dashboard and Filters Completed`
+**Current Phase:** `Phase 8 — UI Polishing Completed`
 
 ---
 
