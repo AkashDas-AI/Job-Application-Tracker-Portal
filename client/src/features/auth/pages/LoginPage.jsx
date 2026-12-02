@@ -5,11 +5,15 @@ import { toast } from 'react-toastify';
 import Card from '../../../components/ui/Card';
 import Input from '../../../components/ui/Input';
 import Button from '../../../components/ui/Button';
+import { useAuth } from '../../../contexts/AuthContext';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const validate = () => {
     const next = {};
@@ -23,11 +27,21 @@ export default function LoginPage() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    toast.info('Phase 2 UI Preview: Backend authentication will be connected in Phase 5.');
-    navigate('/dashboard');
+    if (submitting || !validate()) return;
+    setServerError('');
+    setSubmitting(true);
+    try {
+      await login({ email: form.email.trim(), password: form.password });
+      toast.success('Signed in successfully.');
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      const message = err.response?.data?.message || 'Unable to sign in. Please try again.';
+      setServerError(message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -47,6 +61,15 @@ export default function LoginPage() {
 
         <Card padding="p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            {serverError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+              >
+                {serverError}
+              </div>
+            )}
+
             <Input
               id="login-email"
               label="Email address"
@@ -55,6 +78,7 @@ export default function LoginPage() {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               error={errors.email}
+              disabled={submitting}
             />
             <Input
               id="login-password"
@@ -64,10 +88,11 @@ export default function LoginPage() {
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               error={errors.password}
+              disabled={submitting}
             />
-            <Button type="submit" className="w-full" size="lg">
+            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
               <LogIn className="h-4 w-4" />
-              Sign In
+              {submitting ? 'Signing In...' : 'Sign In'}
             </Button>
           </form>
 

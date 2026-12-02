@@ -5,27 +5,56 @@ import { toast } from 'react-toastify';
 import Card from '../../../components/ui/Card';
 import Input from '../../../components/ui/Input';
 import Button from '../../../components/ui/Button';
+import { useAuth } from '../../../contexts/AuthContext';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const { register } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const validate = () => {
     const next = {};
     if (form.name.trim().length < 2) next.name = 'Name must be at least 2 characters.';
     if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
-    if (form.password.length < 6) next.password = 'Password must be at least 6 characters.';
+    if (form.password.length < 8) {
+      next.password = 'Password must be at least 8 characters.';
+    } else if (!/^(?=.*[A-Za-z])(?=.*\d).+$/.test(form.password)) {
+      next.password = 'Password must contain at least one letter and one number.';
+    }
     if (form.confirmPassword !== form.password) next.confirmPassword = 'Passwords do not match.';
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    toast.info('Phase 2 UI Preview: Account registration API will be connected in Phase 5.');
-    navigate('/login');
+    if (submitting || !validate()) return;
+    setServerError('');
+    setSubmitting(true);
+    try {
+      await register({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+      });
+      toast.success('Account created successfully.');
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      const apiErrors = err.response?.data?.errors;
+      if (Array.isArray(apiErrors) && apiErrors.length > 0) {
+        const mapped = {};
+        for (const item of apiErrors) {
+          if (item.field) mapped[item.field] = item.message;
+        }
+        setErrors((prev) => ({ ...prev, ...mapped }));
+      }
+      setServerError(err.response?.data?.message || 'Unable to create account.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -45,6 +74,15 @@ export default function RegisterPage() {
 
         <Card padding="p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            {serverError && (
+              <div
+                role="alert"
+                className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+              >
+                {serverError}
+              </div>
+            )}
+
             <Input
               id="register-name"
               label="Full name"
@@ -53,6 +91,7 @@ export default function RegisterPage() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               error={errors.name}
+              disabled={submitting}
             />
             <Input
               id="register-email"
@@ -62,15 +101,17 @@ export default function RegisterPage() {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               error={errors.email}
+              disabled={submitting}
             />
             <Input
               id="register-password"
               label="Password"
               type="password"
-              placeholder="At least 6 characters"
+              placeholder="Min 8 chars (letter + number)"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               error={errors.password}
+              disabled={submitting}
             />
             <Input
               id="register-confirm"
@@ -80,10 +121,11 @@ export default function RegisterPage() {
               value={form.confirmPassword}
               onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
               error={errors.confirmPassword}
+              disabled={submitting}
             />
-            <Button type="submit" className="w-full" size="lg">
+            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
               <UserPlus className="h-4 w-4" />
-              Create Account
+              {submitting ? 'Creating Account...' : 'Create Account'}
             </Button>
           </form>
 

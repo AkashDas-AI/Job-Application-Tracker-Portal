@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom';
 import {
   Briefcase,
   LayoutDashboard,
   ListChecks,
   PlusCircle,
-  LogIn,
-  UserPlus,
+  LogOut,
   Menu,
   X,
 } from 'lucide-react';
+import { toast } from 'react-toastify';
+import { useAuth } from '../../contexts/AuthContext';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -19,6 +20,18 @@ const NAV_ITEMS = [
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast.success('Logged out successfully.');
+      navigate('/login', { replace: true });
+    } catch {
+      toast.error('Failed to log out. Please try again.');
+    }
+  };
 
   const linkClasses = ({ isActive }) =>
     `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
@@ -29,7 +42,6 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
-      {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
@@ -38,7 +50,6 @@ export default function AppLayout() {
         />
       )}
 
-      {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
@@ -77,30 +88,23 @@ export default function AppLayout() {
               {label}
             </NavLink>
           ))}
-
-          <div className="my-4 border-t border-slate-200 pt-4">
-            <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Account Preview
-            </p>
-            <NavLink to="/login" onClick={() => setSidebarOpen(false)} className={linkClasses}>
-              <LogIn className="h-4 w-4" />
-              Login
-            </NavLink>
-            <NavLink to="/register" onClick={() => setSidebarOpen(false)} className={linkClasses}>
-              <UserPlus className="h-4 w-4" />
-              Register
-            </NavLink>
-          </div>
         </nav>
 
         <div className="border-t border-slate-200 p-4 text-xs text-slate-500">
-          <p className="font-medium text-slate-700">Phase 2 UI Preview</p>
-          <p className="mt-0.5">Demo data only · Akash Das</p>
+          <p className="truncate font-medium text-slate-800">{user?.name || 'Authenticated User'}</p>
+          <p className="mt-0.5 truncate">{user?.email || ''}</p>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="mt-3 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Logout
+          </button>
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex flex-1 flex-col min-w-0">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -117,9 +121,6 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-amber-200 sm:inline-flex">
-              Mock Mode (Phase 2)
-            </span>
             <Link
               to="/applications/new"
               className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
