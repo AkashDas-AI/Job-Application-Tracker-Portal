@@ -91,6 +91,6 @@ This project solves these problems by providing a dedicated, authenticated, data
 | **Phase 5** | Authentication | Day 13–16 | Registration, login, `bcryptjs`, JWT, HTTP-only cookies, CSRF, route protection | **Completed** |
 | **Phase 6** | Job Application CRUD | Day 17–21 | Create, read, update, delete, status management, search, ownership checks, integration | **Completed** |
 | **Phase 7** | Dashboard and Filters | Day 22–25 | Dashboard stats, Recharts visualizations, search, status/date filters, sorting, pagination | **Completed** |
-| **Phase 8** | UI Polishing | Day 26–28 | Responsive optimization, loading/empty/error states, toasts, accessibility | **Completed (Current)** |
-| **Phase 9** | Testing | Day 29–32 | Frontend, backend, API, auth, CRUD, integration, and security testing + bug fixes | Planned |
-| **Phase 10** | GitHub Upload | Final Phase | Code review, repo cleanup, final README, screenshots, archival & restoration verification | Planned |
+| **Phase 8** | UI Polishing | Day 26–28 | Responsive optimization, loading/empty/error states, toasts, accessibility | **Completed** |
+| **Phase 9** | Testing | Day 29–32 | Frontend, backend, API, auth, CRUD, integration, and security testing + bug fixes | **Completed** |
+| **Phase 10** | GitHub Upload | Final Phase | Repository audit, security cleanup, README, screenshots, GitHub publication & handover | **Completed & Closed** (Not Deployed) |
