@@ -252,3 +252,30 @@
 
 ### Remaining Tasks
 - Await explicit authorization to begin **Phase 4 — MongoDB Connection**.
+
+---
+
+## Session 09 — Phase 3: Final Remediation & Verification
+
+- **Date & Time:** `2026-12-02 09:51 IST`
+- **Development Phase:** Phase 3 — Backend Setup (Remediation & Verification)
+- **Objective:** Investigate `minimatch` audit findings, add `validateEnv` startup validation and rate-limiter `429` test coverage, and verify both `npm run dev` and `npm start`.
+
+### Files Modified
+- `server/src/config/env.js` (added `validateEnv()` for `PORT`, `NODE_ENV`, and `CLIENT_URL`)
+- `server/src/middleware/rateLimiter.js` (exported `createRateLimiter()` factory preserving production defaults)
+- `server/tests/app.test.js` (expanded to 7 tests including rate-limiter `429` and `validateEnv`)
+- `PROJECT_DOCUMENTATION/14_TESTING_AND_VALIDATION.md`
+- `PROJECT_DOCUMENTATION/17_EXECUTION_LOG.md`
+- `PROJECT_DOCUMENTATION/18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md`
+- `PROJECT_DOCUMENTATION/19_CHANGELOG.md`
+
+### Tests Performed & Actual Results
+- `npm test` (`node --test tests/*.test.js`): **Passed** (`7/7`).
+- `npm run dev` (`nodemon`) & `npm start` (`node`): **Passed** (both served `GET /api/health` with `200 OK`).
+- Invalid env startup (`PORT="abc" node src/server.js`): **Passed** (threw clear `Invalid environment configuration` error).
+- `npm audit --omit=dev`: **Passed** (`found 0 vulnerabilities`).
+- `npm audit` (full): `2 moderate` in `minimatch@10.2.6` via `nodemon@3.1.14` (documented in `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md`).
+
+### Remaining Tasks
+- Await explicit authorization to begin **Phase 4 — MongoDB Connection**.

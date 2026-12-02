@@ -17,9 +17,10 @@
 | Vite Dev Server Probe | Started `vite --port 5173 --host 127.0.0.1` and requested `/` | **Passed** (`HTTP 200`, title verified) | 2026-12-02 |
 | Live Browser DOM & Responsive Audit | Chrome DevTools MCP (`375px`, `768px`, `1440px`) | **Not Verified** (`DevToolsActivePort` unavailable; Chrome remote debugging not enabled) | 2026-12-02 |
 | Backend Dependency Install | `npm install` in `server/` | **Passed** (`server/package-lock.json` generated) | 2026-12-02 |
-| Backend Automated Suite | `npm test` (`node --test tests/*.test.js`) in `server/` | **Passed** (`5/5` tests passed: health, 404, malformed JSON 400, CORS allow/reject) | 2026-12-02 |
-| Backend Server Startup & Probe | `node src/server.js` + `GET /api/health` & `/api/unknown` | **Passed** (`200 OK` health JSON, `404` error JSON) | 2026-12-02 |
-| Backend Dependency Audit | `npm audit` in `server/` | **2 moderate** (`minimatch` via devDependency `nodemon`; `0` in runtime deps) | 2026-12-02 |
+| Backend Automated Suite | `npm test` (`node --test tests/*.test.js`) in `server/` | **Passed** (`7/7` tests passed: health, 404, malformed JSON 400, CORS allow/reject, rate-limiter 429, `validateEnv`) | 2026-12-02 |
+| Backend Dev & Prod Startup | `npm run dev` (`nodemon`) & `npm start` (`node`) + `/api/health` | **Passed** (both returned `200 OK` JSON) | 2026-12-02 |
+| Invalid Env Startup Check | `PORT="abc" node src/server.js` | **Passed** (exited with clear `Invalid environment configuration` error) | 2026-12-02 |
+| Backend Dependency Audit | `npm audit --omit=dev` & `npm audit` in `server/` | **Prod:** `0` vulnerabilities; **Dev:** `2 moderate` (`minimatch@10.2.6` via `nodemon@3.1.14`, deferred) | 2026-12-02 |
 
 ---
 

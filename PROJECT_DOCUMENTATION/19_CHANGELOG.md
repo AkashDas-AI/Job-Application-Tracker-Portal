@@ -64,5 +64,12 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Modified
 - Updated `01_PROJECT_OVERVIEW.md`, `03_TECH_STACK_AND_DEPENDENCIES.md`, `05_PROJECT_FOLDER_STRUCTURE.md`, `07_BACKEND_ARCHITECTURE.md`, `09_API_DOCUMENTATION.md`, `13_ENVIRONMENT_AND_CONFIGURATION.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `INDEX.md`.
 
+## [Phase 3 / v0.3.1] — 2026-12-02
+
+### Added
+- `validateEnv()` startup validation in `server/src/config/env.js` and `createRateLimiter()` factory in `server/src/middleware/rateLimiter.js`.
+- Rate-limiter `429` and environment validation tests in `server/tests/app.test.js` (`7/7` passing).
+- Documented `nodemon > minimatch` dev-only advisory (`KI-01`) in `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md` and `npm run dev`/`npm start` verification in `14_TESTING_AND_VALIDATION.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).
