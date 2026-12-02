@@ -31,6 +31,7 @@ describe('Phase 4 Database Configuration & Mongoose Schemas', () => {
       {
         NODE_ENV: 'development',
         MONGO_URI: 'mongodb+srv://user:pass@cluster.example.mongodb.net/job_tracker',
+        JWT_SECRET: 'test_jwt_secret_for_env_validation_32c',
       },
       { requireMongoUri: true }
     );

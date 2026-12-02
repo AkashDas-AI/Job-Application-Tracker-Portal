@@ -124,6 +124,9 @@ describe('Phase 3 Express Backend Foundation', () => {
       nodeEnv: 'development',
       clientUrl: 'http://localhost:5173',
       mongoUri: '',
+      jwtSecret: 'test_only_jwt_secret_not_for_production_use_32c',
+      jwtExpiresIn: '7d',
+      cookieSecure: false,
     });
   });
 });
