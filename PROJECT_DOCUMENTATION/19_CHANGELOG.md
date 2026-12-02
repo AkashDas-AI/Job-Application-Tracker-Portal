@@ -116,5 +116,11 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 - Connected `ApplicationsPage.jsx` and `ApplicationFormPage.jsx` to live backend CRUD APIs using canonical `jobTitle` and `deadline` fields with loading, error, empty, and delete-confirmation states.
 - Updated `PROJECT_DOCUMENTATION/{01,05,08,09,12,14,17,19,INDEX}.md`.
 
+## [Phase 6 / v0.6.1] — 2026-12-02
+
+### Verified & Documented
+- Completed live Chrome DevTools browser CRUD E2E verification (`register`, empty state, create, edit, reload persistence, delete) against MongoDB Atlas.
+- Documented retained `403 Forbidden` vs `404 Not Found` ownership response decision in `10_AUTHENTICATION_AND_SECURITY.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

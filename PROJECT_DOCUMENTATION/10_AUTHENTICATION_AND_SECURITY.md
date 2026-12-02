@@ -51,3 +51,4 @@
 - **`authLimiter`:** `20` requests per `15` minutes on `/api/auth/register` and `/api/auth/login`.
 - **`apiLimiter`:** `100` requests per `15` minutes across `/api/*`.
 - **Environment Secrets:** `JWT_SECRET` is required at startup (min 32 chars in production); `server/.env` is excluded by `.gitignore`.
+- **Ownership Response Decision (`403` vs `404`):** `findOwnedApplication()` in `applicationController.js` intentionally returns `404 Not Found` for missing IDs and `403 Forbidden` when an application belongs to another user. While returning `404` for both cases hides existence from IDOR probes, MongoDB's 12-byte non-sequential `ObjectId`s already prevent sequential enumeration, and `403` provides clearer REST authorization semantics for debugging and UI error handling.

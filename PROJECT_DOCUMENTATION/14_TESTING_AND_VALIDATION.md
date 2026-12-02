@@ -20,7 +20,7 @@
 | Backend Automated Suite | `npm test` (`node --test tests/*.test.js`) in `server/` | **Passed** (`19/19` tests: 7 Express + 5 Auth + 4 DB + 3 Application CRUD/ownership) | 2026-12-02 |
 | Frontend Build (Phase 6 CRUD UI) | `npm run build` (`vite build`) in `client/` | **Passed** (2886 modules transformed, 0 errors, 980ms) | 2026-12-02 |
 | Live Atlas CRUD & Ownership Isolation | Create, persist, cross-user `403` isolation, update, delete (`200`/`404`), cleanup | **Passed** (verified against Atlas `job_tracker`, temp records cleaned) | 2026-12-02 |
-| Live Browser CRUD UI E2E | Interactive browser create/edit/delete via `ApplicationsPage` & `ApplicationFormPage` | **Not Verified** (tested via Vite build + backend/Atlas CRUD APIs) | 2026-12-02 |
+| Live Browser CRUD UI E2E | Chrome DevTools (`localhost:5173` → `localhost:5000`): empty state, create `201`, edit `200`, reload persistence, delete `200` | **Passed** (verified end-to-end against Atlas `job_tracker`; 0 unexpected console/CORS/CSRF errors; temp data cleaned) | 2026-12-02 |
 | Live Atlas Auth Integration | End-to-end `csrf-token`/`register`/`me`/`logout`/`login` against Atlas `job_tracker` | **Passed** (`bcrypt` hash verified, duplicate `409`, `HttpOnly` cookies, CSRF `403`, temp user cleaned) | 2026-12-02 |
 | Live Browser Auth E2E | Chrome DevTools (`localhost:5173` → `localhost:5000`): register, login, reload `/me`, logout, guards | **Passed** (redirects, session restore, wrong-pass `401`, empty `localStorage`/`sessionStorage`, 0 unexpected errors) | 2026-12-02 |
 | Missing / Invalid / Unreachable `MONGO_URI` Startup | `node src/server.js` with missing, `http://bad`, and `127.0.0.1:27099` URIs | **Passed** (exited cleanly before binding port; no credentials logged) | 2026-12-02 |
