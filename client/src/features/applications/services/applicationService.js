@@ -1,4 +1,4 @@
-import apiClient from '../../../services/apiClient';
+import apiClient from '../../../services/apiClient.js';
 
 export async function listApplications(params = {}) {
   const { data } = await apiClient.get('/applications', { params });

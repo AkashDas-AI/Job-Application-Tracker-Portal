@@ -286,5 +286,52 @@ describe('Phase 5 Authentication & Security (Mocked DB)', () => {
     assert.equal(logoutRes.status, 200);
     const { jar: clearedJar } = extractCookies(logoutRes);
     assert.equal(clearedJar.access_token, '');
+
+    // Logout followed by /api/auth/me with cleared cookie -> 401
+    const postLogoutMe = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Cookie: `access_token=${clearedJar.access_token}` },
+    });
+    assert.equal(postLogoutMe.status, 401);
+  });
+
+  it('GET /api/auth/me rejects expired, malformed, and invalid-signature JWTs with 401; CSRF rejects missing header or missing cookie with 403', async () => {
+    // Expired JWT via HTTP
+    const expiredToken = signAuthToken('507f1f77bcf86cd799439011', { expiresIn: '-1s' });
+    const expiredRes = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Cookie: `access_token=${expiredToken}` },
+    });
+    assert.equal(expiredRes.status, 401);
+
+    // Malformed JWT via HTTP
+    const malformedRes = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Cookie: 'access_token=not.a.jwt' },
+    });
+    assert.equal(malformedRes.status, 401);
+
+    // Invalid signature JWT via HTTP
+    const wrongSigToken = jwt.sign({ sub: '507f1f77bcf86cd799439011' }, 'wrong_secret_key_for_test', {
+      algorithm: 'HS256',
+    });
+    const wrongSigRes = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Cookie: `access_token=${wrongSigToken}` },
+    });
+    assert.equal(wrongSigRes.status, 401);
+
+    // Missing X-CSRF-Token header when csrf_token cookie IS present -> 403
+    const { csrfToken, csrfCookie } = await fetchCsrf();
+    const missingHeaderRes = await fetch(`${baseUrl}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: csrfCookie },
+      body: JSON.stringify({ name: 'Akash Das', email: 'csrf1@example.com', password: 'Password123' }),
+    });
+    assert.equal(missingHeaderRes.status, 403);
+
+    // Missing csrf_token cookie when X-CSRF-Token header IS present -> 403
+    const missingCookieRes = await fetch(`${baseUrl}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+      body: JSON.stringify({ name: 'Akash Das', email: 'csrf2@example.com', password: 'Password123' }),
+    });
+    assert.equal(missingCookieRes.status, 403);
   });
 });

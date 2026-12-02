@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import mongoose from 'mongoose';
 import { validateEnv } from '../src/config/env.js';
-import { connectDatabase } from '../src/config/database.js';
+import { connectDatabase, disconnectDatabase } from '../src/config/database.js';
 import User from '../src/models/User.js';
 import JobApplication, {
   APPLICATION_STATUSES,
@@ -128,5 +128,28 @@ describe('Phase 4 Database Configuration & Mongoose Schemas', () => {
     const indexes = JobApplication.schema.indexes().map(([fields]) => fields);
     assert.ok(indexes.some((idx) => idx.user === 1 && idx.createdAt === -1));
     assert.ok(indexes.some((idx) => idx.user === 1 && idx.status === 1));
+  });
+
+  it('connectDatabase handles connection failure cleanly without exposing credentials and disconnectDatabase is idempotent', async () => {
+    // disconnectDatabase when already disconnected (readyState === 0) is a safe no-op
+    await assert.doesNotReject(() => disconnectDatabase());
+
+    // Simulate connection failure on a credentialed URI without exposing user/password
+    const origConnect = mongoose.connect;
+    mongoose.connect = async () => {
+      throw new Error('ECONNREFUSED 127.0.0.1:27099');
+    };
+    try {
+      await assert.rejects(
+        () => connectDatabase('mongodb://secretUser:secretPass@127.0.0.1:27099/job_tracker'),
+        (err) => {
+          assert.match(err.message, /ECONNREFUSED/);
+          assert.equal(err.message.includes('secretPass'), false);
+          return true;
+        }
+      );
+    } finally {
+      mongoose.connect = origConnect;
+    }
   });
 });

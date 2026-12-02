@@ -1,4 +1,4 @@
-import apiClient, { clearCsrfTokenMemory } from '../../../services/apiClient';
+import apiClient, { clearCsrfTokenMemory } from '../../../services/apiClient.js';
 
 export async function fetchCurrentUser() {
   const { data } = await apiClient.get('/auth/me');
