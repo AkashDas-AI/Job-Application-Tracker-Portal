@@ -99,5 +99,12 @@ All notable changes to the **Job Application Tracker Portal** project will be do
 ### Modified
 - Updated `PROJECT_DOCUMENTATION/{01,03,05,09,10,14,17,19,INDEX}.md`.
 
+## [Phase 5 / v0.5.1] — 2026-12-02
+
+### Fixed & Verified
+- Diagnosed Atlas `SSL alert number 80` (`KI-03`: dynamic ISP IP change `49.47.154.78` → `49.47.154.221`) and updated Atlas Network Access.
+- Verified live MongoDB Atlas end-to-end auth & CSRF integration and live Chrome DevTools browser auth E2E (`register`, `/me` reload restore, `logout`, `login`, `ProtectedRoute`/`GuestRoute`, zero `localStorage` tokens).
+- Updated `10_AUTHENTICATION_AND_SECURITY.md`, `14_TESTING_AND_VALIDATION.md`, `17_EXECUTION_LOG.md`, and `18_KNOWN_ISSUES_AND_TROUBLESHOOTING.md`.
+
 ### Modified / Removed / Fixed
 - None (initial setup).

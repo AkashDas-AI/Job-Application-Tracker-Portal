@@ -373,3 +373,24 @@
 
 ### Remaining Tasks
 - Refresh Atlas Network Access IP if needed for live auth test, and await explicit authorization to begin **Phase 6 — Job Application CRUD**.
+
+---
+
+## Session 13 — Phase 5: Authentication Final Remediation & Live Verification
+
+- **Date & Time:** `2026-12-02 20:15 IST`
+- **Development Phase:** Phase 5 — Authentication (Remediation & Live Verification)
+- **Objective:** Diagnose Atlas `SSL alert number 80`, restore Atlas Network Access, verify live Atlas authentication & CSRF end-to-end, verify live browser authentication E2E, and run full regression & security checks.
+
+### Root Cause Diagnosed (`KI-03`)
+- Verified Node `22.23.2`, OpenSSL `3.5.7`, Mongoose `9.13.1`, MongoDB Driver `7.9.1`, SRV/TXT DNS, and `api.ipify.org`: public IP changed from `49.47.154.78` to `49.47.154.221`. Added `49.47.154.221/32` to Atlas Network Access (no `0.0.0.0/0`).
+
+### Tests Performed & Actual Results
+- **Live Atlas Auth & CSRF Integration:** **Passed** (`csrf-token`, missing/invalid CSRF `403`, register `201` with bcrypt hash, duplicate `409`, `/api/auth/me` `200`, logout clears cookie -> `/me` `401`, login `200`, temp user deleted).
+- **Live Browser Auth E2E (`http://localhost:5173` → `http://localhost:5000`):** **Passed** (protected route redirect, registration, `GuestRoute` redirect, page reload restoration via `/api/auth/me`, logout, wrong-password `401`, valid login, empty `localStorage`/`sessionStorage`, zero unexpected errors; temp browser user deleted from Atlas).
+- **`cd server && npm test`:** **Passed** (`16/16`).
+- **`cd client && npm run build`:** **Passed** (`2885` modules, `0` errors, `1.03s`).
+- **`cd server && npm audit --omit=dev`:** **Passed** (`0` vulnerabilities); `npm audit` (full): `2 moderate` (`KI-01` via dev-only `nodemon`).
+
+### Remaining Tasks
+- Await explicit authorization to begin **Phase 6 — Job Application CRUD**.
